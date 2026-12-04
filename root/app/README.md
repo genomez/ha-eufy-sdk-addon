@@ -1,6 +1,6 @@
-# S1 experimental.15
+# S1 experimental.18
 
-Pair: add-on **0.4.1-s1.experimental.15**, integration/bridge **0.3.1-s1.experimental.15**, SDK **0.2.1-s1.experimental.15**.
+Pair: add-on **0.4.1-s1.experimental.18**, integration/bridge **0.3.1-s1.experimental.18**, SDK **0.2.1-s1.experimental.18**.
 
 ## New
 - Late face names: when HomeBase recognises a face a minute or more after the person alert, that camera's Last person sensor changes from "Human" to the name, for that same detection only. An `eufy_sdk_person_identified` event is also fired for automations.
@@ -363,6 +363,52 @@ thumbnails or play recordings, including retained cache entries.
 Quick-start progressive playback defaults to 15 fps with a 3000 ms playable
 threshold. `RECORDINGS_PROGRESSIVE_FPS=off` disables it; live `progressive.json`
 continues to override startup settings.
+
+### Live media and light confirmation diagnostics
+
+`EUFY_T9000_LIVEVIEW_BITRATE` is a container environment variable for the
+T9000 H.264 transcode, with a default of `2M`. Rates from `100k` through
+`50M` accept optional `k`, `K`, or `M` suffixes. Blank and zero values
+disable the cap. An invalid or out-of-range value logs one warning per
+process and falls back to `2M`.
+
+`/diagnostics.rtcConnections.liveTiming.recent` holds up to 16 T9000 RTC live
+sessions. Each row gives the camera channel and UTC Unix milliseconds for
+`startedAtMs`. The start send, matching response, first portal media packet,
+first parsed video unit, first keyframe accepted by the live source, last valid
+video and source end use monotonic millisecond offsets from that start.
+Unobserved milestones are `null`. `lastValidVideoAgeMs` is measured at the
+diagnostics read, and `framingRejects` counts rejected packets by fixed reason.
+
+In-order live pictures pass through immediately. The reorder hold is bounded by
+eight future pictures, 8 MiB and 500 ms. A picture beyond the forward POC window
+increments `outOfWindowFramesDropped`. Late or duplicate pictures increment
+`lateFramesDropped`. Pictures dropped while waiting for the next IDR count
+toward `framesSkippedToResync`.
+
+An unresolved hold before contiguous POC 1 and 2 have qualified the cadence
+falls back to arrival order. On a qualified stream a failed hold rearms the IDR
+gate. A clean GOP or a fully recovered hold clears the failed-hold count.
+`holdDisabledReason` is `0` before any fallback, `1` for an invalid header,
+`2` for an unsupported profile, `3` for repeated unresolved holds, or `4` for
+an unresolved hold before cadence qualification. The counters in
+`liveTiming.totals` include sessions outside the recent list and show the most
+recent fallback reason.
+
+`/diagnostics.mediaFailures` counts `keyframe_timeout` and
+`keyframe_source_ended` separately for snapshot, stream acquisition and stream
+feed errors. Optional `t9000Media.recent` includes the classified stream error
+when `BRIDGE_T9000_MEDIA_DIAGNOSTICS=1`.
+
+`/diagnostics.lateContraryEffects.confirmationFailuresByReason` counts
+unverified or contrary light confirmations and confirmation request errors.
+`ack_only` means the command was acknowledged and the observer has no camera
+report for the intent. `no_report` also lacks that acknowledgement.
+`other_channel` means another channel on the station reported, `contrary`
+means the target reported the opposite value, and `stale` means the target
+report predates the send. The counters also cover exhausted reads, unverified
+evidence and request failures. Pilot log confirmation events carry the same
+fixed reason when one is available.
 
 ### Local SDK test flow
 

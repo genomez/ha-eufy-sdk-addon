@@ -15,8 +15,54 @@ import { dirname } from "node:path";
 // would miss a camera the SDK downgrades to "other" for sitting behind a HomeBase (not direct P2P).
 const isCamera = (d) => Boolean(d.stream);
 
+let warnedInvalidBitrate = false;
+
+// Live-view timing variants for positively bound T9000 transcodes, switchable at runtime for A/B tests.
+// `default` is the startup route. A switch lasts until the next restart and never rewrites go2rtc.yaml.
+// - default: wall-clock input stamps kept, output frames neither duplicated nor dropped (fine encoder
+//   time base). The cameras deliver ~15 fps with uneven gaps, so frames go out with their real timing.
+// - padded: wall-clock input stamps; the RTSP output's constant 20 fps adds duplicates when input is
+//   slower, which plays as judder. This was the startup route before passthrough.
+// - steady: ffmpeg's own clock from the stream timing; no wall-clock stamps. Breaks HA WebRTC playback.
+export const T9000_TIMING_VARIANTS = Object.freeze({
+  default: "#async#raw=s1-vpass",
+  padded: "#async",
+  steady: "",
+});
+let sourceParts = new Map(); // sn -> { base, input, rate } for bound T9000 routes from the last successful write
+
+/** The go2rtc source for a bound T9000 camera and timing variant, or null when either is unknown. */
+export function t9000TimingSource(sn, variant) {
+  const parts = sourceParts.get(sn);
+  if (!parts || !Object.hasOwn(T9000_TIMING_VARIANTS, variant)) return null;
+  return `${parts.base}${T9000_TIMING_VARIANTS[variant]}${parts.input}${parts.rate}`;
+}
+
+// The container environment variable controls the bitrate on T9000 H.264 transcodes.
+function liveviewBitrate(raw) {
+  if (raw === undefined) return "2M";
+  const value = raw.trim();
+  if (value === "") return "";
+  const match = /^(\d+(?:\.\d+)?)([kKM]?)$/.exec(value);
+  if (match) {
+    const [, number, unit] = match;
+    const suffix = unit === "K" ? "k" : unit;
+    const rate = Number(number) * (suffix === "M" ? 1_000_000 : suffix === "k" ? 1_000 : 1);
+    if (rate === 0 && !/[1-9]/.test(number)) return "";
+    if (rate >= 100_000 && rate <= 50_000_000) return number + suffix;
+  }
+  if (!warnedInvalidBitrate) {
+    warnedInvalidBitrate = true;
+    console.warn("[bridge] Invalid EUFY_T9000_LIVEVIEW_BITRATE container environment value. Using 2M.");
+  }
+  return "2M";
+}
+
 export async function writeGo2rtcConfig(cfg, devices) {
   const cams = devices.filter(isCamera);
+  const bitrate = liveviewBitrate(process.env.EUFY_T9000_LIVEVIEW_BITRATE);
+  // go2rtc 1.9.9 adds -b:v, -maxrate and -bufsize without replacing the H.264 preset.
+  const bitrateOption = bitrate ? `#bitrate=${bitrate}` : "";
   const isSerial = (sn) => typeof sn === "string" && sn.length > 0 && sn.trim() === sn;
   const isT9000Camera = (d) => {
     if (!isSerial(d.sn) || !isSerial(d.stationSn) || d.sn === d.stationSn) return false;
@@ -38,10 +84,15 @@ export async function writeGo2rtcConfig(cfg, devices) {
     "webrtc:",
     '  listen: ":8555"',
     ...(routes.some((r) => r.startupInput)
-      ? ["ffmpeg:", '  s1-startup: "-flags low_delay -fpsprobesize 0 -i {input}"']
+      ? [
+          "ffmpeg:",
+          '  s1-startup: "-flags low_delay -fpsprobesize 0 -i {input}"',
+          '  s1-vpass: "-fps_mode passthrough -enc_time_base -1"',
+        ]
       : []),
     "streams:",
   ];
+  const parts = new Map();
   for (const { device: d, video, startupInput } of routes) {
     // A stream id per camera serial; the source is this bridge's own HTTP feed.
     // `#async` makes ffmpeg stamp frames from the wall clock (-use_wallclock_as_timestamps 1 -async 1)
@@ -52,10 +103,16 @@ export async function writeGo2rtcConfig(cfg, devices) {
     // T9000 feeds can carry H.264 or HEVC; convert to H.264 for consumers. Retain discovery packets
     // and suppress FPS probing only on this positively bound route; preserve automatic detection.
     const input = startupInput ? "#input=s1-startup" : "";
-    lines.push(`  ${d.sn}: ffmpeg:http://${cfg.selfHost}:${cfg.port}/stream/${d.sn}#video=${video}#async${input}`);
+    const rate = video === "h264" ? bitrateOption : "";
+    const base = `ffmpeg:http://${cfg.selfHost}:${cfg.port}/stream/${d.sn}#video=${video}`;
+    // Positively bound T9000 transcodes pass frames through 1:1 (see T9000_TIMING_VARIANTS).
+    const bound = startupInput && video === "h264";
+    if (bound) parts.set(d.sn, { base, input, rate });
+    lines.push(`  ${d.sn}: ${base}${bound ? T9000_TIMING_VARIANTS.default : "#async"}${input}${rate}`);
   }
   const yaml = lines.join("\n") + "\n";
   await mkdir(dirname(cfg.go2rtcConfig), { recursive: true }).catch(() => {});
   await writeFile(cfg.go2rtcConfig, yaml, "utf8");
+  sourceParts = parts;
   return cams.map((d) => d.sn);
 }

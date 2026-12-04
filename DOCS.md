@@ -1,10 +1,10 @@
-# S1 experimental.17 — Add-on documentation
+# S1 experimental.18 — Add-on documentation
 
-Pair add-on `0.4.1-s1.experimental.17`, integration `0.3.1-s1.experimental.17`, bridge `0.3.1-s1.experimental.17`, and SDK `0.2.1-s1.experimental.17`.
+Pair add-on `0.4.1-s1.experimental.18`, integration `0.3.1-s1.experimental.18`, bridge `0.3.1-s1.experimental.18`, and SDK `0.2.1-s1.experimental.18`.
 
-[Runtime release](https://github.com/genomez/ha-eufy-sdk-addon/releases/tag/s1-runtime-0.4.1.experimental.17) · [Integration release](https://github.com/genomez/ha-eufy-sdk/releases/tag/0.3.1-s1.experimental.17)
+[Runtime release](https://github.com/genomez/ha-eufy-sdk-addon/releases/tag/s1-runtime-0.4.1.experimental.18) · [Integration release](https://github.com/genomez/ha-eufy-sdk/releases/tag/0.3.1-s1.experimental.18)
 
-The add-on runs the paired bridge and SDK on amd64. Follow the [add-on configuration guide](eufy_sdk_s1/DOCS.md) and [integration installation guide](https://github.com/genomez/ha-eufy-sdk/blob/0.3.1-s1.experimental.17/INSTALL.md). See the [migration guide](MIGRATION.md) for rollback and the [release notes](RELEASE_NOTES.md) for known limits.
+The add-on runs the paired bridge and SDK on amd64. Follow the [add-on configuration guide](eufy_sdk_s1/DOCS.md) and [integration installation guide](https://github.com/genomez/ha-eufy-sdk/blob/0.3.1-s1.experimental.18/INSTALL.md). See the [migration guide](MIGRATION.md) for rollback and the [release notes](RELEASE_NOTES.md) for known limits.
 
 ## Upgrade
 

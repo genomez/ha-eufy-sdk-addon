@@ -357,6 +357,59 @@ function failedConnectionHistory(raw) {
   return result;
 }
 
+const liveReorderFields = {
+  framesReordered: count,
+  holdEvents: count,
+  maxHeldFrames: count,
+  maxHoldMs: count,
+  holdTimeouts: count,
+  resyncs: count,
+  framesSkippedToResync: count,
+  lateFramesDropped: count,
+  outOfWindowFramesDropped: count,
+  holdDisabled: count,
+  holdDisabledReason: oneOf(0, 1, 2, 3, 4),
+};
+const optionalLiveReorderFields = ["outOfWindowFramesDropped"];
+
+function liveTimingEvidence(raw) {
+  const result = fields(raw, { limit: oneOf(16), recent: any, totals: any }, ["totals"]);
+  const hasReorder = Object.hasOwn(result, "totals");
+  if (hasReorder) result.totals = fields(result.totals, liveReorderFields, optionalLiveReorderFields);
+  result.recent = rows(result.recent, result.limit, (row) => {
+    const sample = fields(
+      row,
+      {
+        channel: bounded(0, 255),
+        startedAtMs: bounded(0, 8_640_000_000_000_000),
+        startSentMs: time,
+        startResponseMs: time,
+        firstPortalMediaMs: time,
+        firstParsedVideoMs: time,
+        firstUsableKeyframeMs: time,
+        lastValidVideoMs: time,
+        lastValidVideoAgeMs: time,
+        endedMs: time,
+        framingRejects: any,
+        ...(hasReorder ? liveReorderFields : {}),
+      },
+      hasReorder ? optionalLiveReorderFields : [],
+    );
+    if (sample.startedAtMs === null) throw new Error("invalid live start time");
+    sample.framingRejects = fields(sample.framingRejects, {
+      portal_header: count,
+      portal_extent: count,
+      body_header: count,
+      body_extent: count,
+      codec: count,
+      annex_b: count,
+      parameter_sets: count,
+    });
+    return sample;
+  });
+  return result;
+}
+
 export function rtcConnectionEvidence(raw) {
   try {
     const result = fields(raw, {
@@ -372,7 +425,8 @@ export function rtcConnectionEvidence(raw) {
       active: any,
       terminal: any,
       failed: any,
-    }, ["failed"]);
+      liveTiming: any,
+    }, ["failed", "liveTiming"]);
     result.active = rows(result.active, 64, connection);
     result.terminal = rows(result.terminal, 32, connection);
     if (result.activeCount < result.active.length) return null;
@@ -381,6 +435,13 @@ export function rtcConnectionEvidence(raw) {
         result.failed = failedConnectionHistory(result.failed);
       } catch {
         result.failed = null;
+      }
+    }
+    if (Object.hasOwn(result, "liveTiming")) {
+      try {
+        result.liveTiming = liveTimingEvidence(result.liveTiming);
+      } catch {
+        result.liveTiming = null;
       }
     }
     return result;

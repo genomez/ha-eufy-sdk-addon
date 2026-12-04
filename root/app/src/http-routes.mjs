@@ -14,6 +14,7 @@ import path from "node:path";
 import { streamClientFor, dropStreamClient } from "../streams.mjs";
 import { createLiveStillTap } from "./live-still.mjs";
 import { WEBRTC_ERRORS, webrtcError } from "./webrtc-relay.mjs";
+import { T9000_TIMING_VARIANTS, t9000TimingSource } from "../go2rtc-config.mjs";
 
 function json(res, code, body) {
   const s = redactSecrets(JSON.stringify(body));
@@ -46,6 +47,19 @@ export function createHttpHandler(ctx) {
   const consumerLogMs = ctx.streamConsumerLogMs ?? STREAM_CONSUMER_LOG_MS;
   const { flags } = ctx.state;
   const { streaming, idleSuspended, activeStreams, lastPullAttempt, rtspLastActive } = ctx.state;
+  const timingSource = ctx.t9000TimingSource ?? t9000TimingSource;
+  const patchGo2rtcSource =
+    ctx.patchGo2rtcSource ??
+    (async (sn, src) => {
+      const query = `name=${encodeURIComponent(sn)}&src=${encodeURIComponent(src)}`;
+      const r = await fetch(`http://127.0.0.1:${GO2RTC_API_PORT}/api/streams?${query}`, {
+        method: "PATCH",
+        signal: AbortSignal.timeout(5000),
+      });
+      return r.ok;
+    });
+  const timingVariants = new Map(); // sn -> configured variant since startup; absent means "default"
+  const timingQueue = new Map(); // sn -> tail of that camera's serialized switches
 
   // Ask go2rtc who is CONSUMING a stream (its remote address / user-agent / protocol) and log each — so
   // a stream that keeps opening "by itself" can be traced to the real viewer (an HA card, a recording,
@@ -258,6 +272,48 @@ export function createHttpHandler(ctx) {
         auth: ctx.authStatus(),
       });
 
+    // Live-view timing A/B aid, loopback only: GET /liveview-timing lists the configured variants;
+    // POST /liveview-timing/<sn>?variant=<name> swaps that camera's go2rtc source in memory (no YAML
+    // write) until restart. A running producer keeps the old timing: close every viewer of the camera,
+    // wait for go2rtc to drop the producer, then reopen the view.
+    if (kind === "liveview-timing") {
+      const remote = req.socket?.remoteAddress ?? "";
+      if (!["127.0.0.1", "::1", "::ffff:127.0.0.1"].includes(remote))
+        return json(res, 403, { error: "liveview timing is loopback only" });
+      const segments = url.pathname.split("/").length;
+      if (req.method === "GET" && !sn && segments === 2)
+        return json(res, 200, {
+          variants: Object.keys(T9000_TIMING_VARIANTS),
+          configured: Object.fromEntries(timingVariants),
+        });
+      if (req.method !== "POST" || !sn || segments !== 3)
+        return json(res, 405, { error: "POST /liveview-timing/<sn>?variant=<name>" });
+      const variants = url.searchParams.getAll("variant");
+      const variant = variants.length === 1 ? variants[0] : "";
+      const source = timingSource(sn, variant);
+      if (!source) return json(res, 404, { error: "unknown T9000 camera or timing variant" });
+      const run = (timingQueue.get(sn) ?? Promise.resolve()).then(async () => {
+        let ok = false;
+        try {
+          ok = await patchGo2rtcSource(sn, source);
+        } catch {
+          // A timeout or lost reply may still have applied upstream: say so rather than keep the old name.
+          timingVariants.set(sn, "unknown");
+          return false;
+        }
+        if (!ok) return false; // go2rtc answered and refused: the previous source stands
+        if (variant === "default") timingVariants.delete(sn);
+        else timingVariants.set(sn, variant);
+        return true;
+      });
+      timingQueue.set(sn, run);
+      const ok = await run;
+      if (timingQueue.get(sn) === run) timingQueue.delete(sn);
+      if (!ok) return json(res, 502, { error: "go2rtc did not accept the source" });
+      console.log(`[bridge] liveview timing switched to ${variant}; reopen the live view after go2rtc idles`);
+      return json(res, 200, { ok: true, variant });
+    }
+
     // A current still: a fresh live burst, falling back to the retained push thumbnail, and finally to
     // the copy /event-image persisted on disk. That last step matters on accounts whose pushes carry no
     // thumbnail: without it every still is a 502 after a 10-20s wake, and the caller (HA, HomeKit) then
@@ -349,6 +405,7 @@ export function createHttpHandler(ctx) {
             ({ jpeg } = await cam.snapshotLive());
             why = "";
           } catch (e) {
+            ctx.recordMediaFailure?.("snapshot", e);
             why = `live burst failed: ${e?.message ?? e}`;
           }
         } else if (await servePersisted(why)) {
@@ -374,6 +431,7 @@ export function createHttpHandler(ctx) {
         if (await servePersisted(why || "no image from the camera")) return;
         return json(res, 404, { error: "no image available", reason: why });
       } catch (e) {
+        ctx.recordMediaFailure?.("snapshot", e);
         if (await servePersisted(`snapshot failed: ${e?.message ?? e}`)) return;
         return json(res, 502, { error: publicError(e) });
       }
@@ -491,6 +549,7 @@ export function createHttpHandler(ctx) {
       const onFeedError = (error) => {
         if (closed) return;
         mediaAttempt?.fail(error, "feed");
+        ctx.recordMediaFailure?.("streamFeed", error);
         truncatedResponse = true;
         ctx.noteStreamFailure?.(sn);
         cleanup();
@@ -539,7 +598,9 @@ export function createHttpHandler(ctx) {
         const client = onT9000 ? eufy : await openStreamClient(sn, cfg);
         if (usedStreamClient) acquiredStreamClient = client;
         if (stopAcquisition()) return;
-        const device = onT9000 && topology?.device ? topology.device : await client.getDevice(sn);
+        const device = onT9000
+          ? (topology.device ?? (await (ctx.getDevice?.(sn) ?? eufy.getDevice(sn))))
+          : await client.getDevice(sn);
         const cam = device.camera?.();
         if (stopAcquisition()) return;
         topology?.assertCurrent?.();
@@ -609,6 +670,7 @@ export function createHttpHandler(ctx) {
         const admissionError = WEBRTC_ERRORS.has(e?.code);
         releaseClipLive?.();
         mediaAttempt?.fail(e, "acquire");
+        ctx.recordMediaFailure?.("streamAcquire", e);
         const superseded =
           e?.name === "StreamClientSupersededError" ||
           (usedStreamClient && acquiredStreamClient && dropClient(sn, acquiredStreamClient) === false);
