@@ -1,14 +1,10 @@
 # S1 experimental.19 add-on configuration
 
-Pair add-on `0.4.1-s1.experimental.19` with integration `0.3.1-s1.experimental.19`. See the [release notes](../RELEASE_NOTES.md) for the upgrade details.
-
-# S1 experimental.18 add-on configuration
-
 Packages the paired SDK and bridge with the corresponding source and retained dependency notices. See the [release notes](../RELEASE_NOTES.md).
 
-Pair add-on `0.4.1-s1.experimental.18`, integration `0.3.1-s1.experimental.18`, bridge `0.3.1-s1.experimental.18`, and SDK `0.2.1-s1.experimental.18`.
+Pair add-on `0.4.1-s1.experimental.19`, integration `0.3.1-s1.experimental.19`, bridge `0.3.1-s1.experimental.19`, and SDK `0.2.1-s1.experimental.19`.
 
-[Runtime release](https://github.com/genomez/ha-eufy-sdk-addon/releases/tag/s1-runtime-0.4.1.experimental.18) · [Integration release](https://github.com/genomez/ha-eufy-sdk/releases/tag/0.3.1-s1.experimental.18)
+[Runtime release](https://github.com/genomez/ha-eufy-sdk-addon/releases/tag/s1-runtime-0.4.1.experimental.19) · [Integration release](https://github.com/genomez/ha-eufy-sdk/releases/tag/0.3.1-s1.experimental.19)
 
 Use the hostname shown by Supervisor for this add-on and port `3000` for the bridge connection. The internal RTSP port is `8554`. Local installations can leave both optional host ports disabled. Enter account settings in the add-on's private configuration.
 

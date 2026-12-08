@@ -37,7 +37,7 @@
     },
     "BUILD_PROVENANCE.json": {
       "bytes": 125,
-      "sha256": "3b728197ce141d26fd5ac54265483e6e2904a03ad5d527625f7bdbecc9c2aa02"
+      "sha256": "8f2301cd6e31cd52ca717f2425a74b01d3f21f243a08df5cdf6b0a95f8a8b743"
     },
     "CONTRIBUTING.md": {
       "bytes": 9910,
@@ -65,11 +65,11 @@
     },
     "README.md": {
       "bytes": 24348,
-      "sha256": "9a4cc782baf77eb7ca5e7fb41e5e7383ec46a95c13253751641029f1cc537583"
+      "sha256": "709cb547ff42a881432bcfc1abe2ae8bd0cc453dbefb08a7393684d88a3228ea"
     },
     "RELEASE_NOTES.md": {
-      "bytes": 2477,
-      "sha256": "bf24d397bef5589b2ff3059f4b8c3e71f10fe07073791352a7f038deaa48ee12"
+      "bytes": 2822,
+      "sha256": "2279b6b5e873fcdd7e91079bb2c9d652c92caf5884d9d73bdd40b2d6c6dcbd16"
     },
     "docs/T9000_RTC_SETTINGS.md": {
       "bytes": 20032,
@@ -2628,5 +2628,5 @@
       "sha256": "dde2b5092ba3ff70c627925994bdc370cba7a45b0a7663b81e405d6cd0e746f6"
     }
   },
-  "sdkCommit": "2af92eac0160d5fdd6aa9aee326e0fe3d4432669"
+  "sdkCommit": "77112d8ae5ef5e25aacf1819f78a01ada7645ab0"
 }
