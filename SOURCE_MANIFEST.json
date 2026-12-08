@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
-  "version": "0.4.1-s1.experimental.18",
-  "publishedBase": "293e9fcb1008f9f0b09164773e740fa2841a69da",
-  "bridgeCommit": "c64f88827033adafaa15fde97423c0f02ec58aa9",
-  "integrationCommit": "c9cc6927a50891f46b94562726821b3aabc84aa2",
-  "sdkCommit": "4929f74686fd4e076f9bac89de2c3a0110cf1409",
-  "sdkArchiveSha256": "688e14fdde536384dd4f337ca27384d363d69a3a0b27a87b7b5bebdd8a87af3e",
-  "sdkArchiveIntegrity": "sha512-NzjrTgzMLpFgdPKvMl7sxC1Y9xU8r3uiIBTnzPeUXvrdc1hRyZ3qwFh15C2lhcBOEUdXYlOnXxL3PRAilgyTzg==",
-  "sdkBundleSha256": "3e53811fa9d3ff9514b9b1b637860d7a9944dac0c74ed913fb508bc3a6cae96a",
+  "version": "0.4.1-s1.experimental.19",
+  "publishedBase": "2bcbf1d59937a86668f65e8eca44f36e6f861411",
+  "bridgeCommit": "552b89043b02eed4defb02be62c4cbf03b43f9e4",
+  "integrationCommit": "ff21eeabcdd9154125dd397c768b2c566ffd8c9a",
+  "sdkCommit": "2af92eac0160d5fdd6aa9aee326e0fe3d4432669",
+  "sdkArchiveSha256": "1647bb77f935a8ae9e1492867c9476c4680506c950b737bcb2e592f4d8176867",
+  "sdkArchiveIntegrity": "sha512-tnGMvcOelOyBjo5+MZcxB5IoAWK1Glz8EZZ6eQ4My5G8lU2q/siw8tfRFGb2VvcPOmJbdMxFhVyGJrTTeEoDeA==",
+  "sdkBundleSha256": "2edbdf497f25c44b3cc0ccf8e122776ead4f7127a9bd4a5369b69814b5a2c05f",
   "files": {
     ".dockerignore": {
       "bytes": 1545,
@@ -23,7 +23,7 @@
     },
     "BUILD_PROVENANCE.json": {
       "bytes": 676,
-      "sha256": "945ce82e0e95888381728b020ef115e1c09ffd259be37579581f299a5925e19f"
+      "sha256": "c8b062c1c43a496d3f3416d5ced77402977f5c4002df1312ad5aaa637a33909b"
     },
     "CANDIDATE.json": {
       "bytes": 527,
@@ -31,7 +31,7 @@
     },
     "DOCS.md": {
       "bytes": 21632,
-      "sha256": "ea8b7dbb58ba3a64f4070794ec7f8346119c7cc0cd01e375b7374ff6e382b931"
+      "sha256": "64c79b30ba500f14cc4237174b02d25e1b11ba662d4ffff12f3ef361e5ca9d27"
     },
     "Dockerfile": {
       "bytes": 2798,
@@ -47,11 +47,11 @@
     },
     "MIGRATION.md": {
       "bytes": 21765,
-      "sha256": "aff77172b4e0afa44107013173b9df25a50cdf4425cd9a1f2ed456f1e67c3d5a"
+      "sha256": "c379c16ab41fdea60655ecb1242bd9937c6c66fe3d4aa5f4ad18c212bd81cb30"
     },
     "MODIFICATIONS.md": {
-      "bytes": 40832,
-      "sha256": "95f7742d89e20f567bf22138179d97d76bcd3dede36d0e8cdbf60843347eeb5c"
+      "bytes": 45391,
+      "sha256": "d61840a6e01381b007b42488750ab14c32ba409e16573815058950ecae6a0a3e"
     },
     "PREVIEW_SOURCE_MANIFEST.json": {
       "bytes": 2278,
@@ -59,35 +59,35 @@
     },
     "PUBLICATION.json": {
       "bytes": 676,
-      "sha256": "945ce82e0e95888381728b020ef115e1c09ffd259be37579581f299a5925e19f"
+      "sha256": "c8b062c1c43a496d3f3416d5ced77402977f5c4002df1312ad5aaa637a33909b"
     },
     "README.md": {
       "bytes": 27602,
-      "sha256": "5b41c5e285f10a44ffdebfefd3e488dcba7704da0724322e97078b3d24851acd"
+      "sha256": "612925e49f48d088c68cb548f51cce1960d162c8fbc8ab8e4993621e9cf200f5"
     },
     "RELEASE_CHECKLIST.md": {
       "bytes": 14973,
-      "sha256": "9091c1e4ceebb97bad44798c0d1000f0690eb9b6b75a268df244daff6c742f6a"
+      "sha256": "f60965e9b3ceb21acd954350f8fe510bf625b8a22307f665b015ce23416d9419"
     },
     "RELEASE_NOTES.md": {
-      "bytes": 3306,
-      "sha256": "e9b5130d6b1830d93a55474b99134f2ecf8e70cd59389a8e55b1a12b2901891e"
+      "bytes": 2477,
+      "sha256": "bf24d397bef5589b2ff3059f4b8c3e71f10fe07073791352a7f038deaa48ee12"
     },
     "config.yaml.example": {
       "bytes": 4633,
       "sha256": "1be90a6bb5e2b6556c956b33ba7a8c2d7c62df5cd378304f489e22a076c93495"
     },
     "eufy_sdk_s1/CHANGELOG.md": {
-      "bytes": 26959,
-      "sha256": "4d92d6a0d3f5e19eb8dbfa03091a862d324a4a67cec2ddf63fdca203f0df2083"
+      "bytes": 29437,
+      "sha256": "34a324dc047b55d52bb5f680f1856499499c104d3296f3e55bdf24dc4dec37cb"
     },
     "eufy_sdk_s1/DOCS.md": {
-      "bytes": 24258,
-      "sha256": "707ae93c30a24e0f60a0e625cf76fe80abedffb5989330a3f5a477b17904c5bd"
+      "bytes": 24456,
+      "sha256": "a5e430e940cf851653c814ea035ed3cd38fda612e0957ce07df75a1dd31fb57f"
     },
     "eufy_sdk_s1/config.yaml": {
       "bytes": 1810,
-      "sha256": "c7b92c18da6406d8fa00da34e5c13c21beb190c8c9c9e6515213230157d4ed7c"
+      "sha256": "b1e80c03f98a0a9db08c647a622e4f6c821a4948fb3586a70f1ea6244018d280"
     },
     "eufy_sdk_s1/translations/en.yaml": {
       "bytes": 649,
@@ -157,6 +157,10 @@
       "bytes": 244,
       "sha256": "38c245fcf9bc4140d14e804eb8cb8b6303823e92b39d82021778e31542db4706"
     },
+    "packaging/experimental19-overlay.Dockerfile": {
+      "bytes": 244,
+      "sha256": "223f644933ef9de9964e82cae3193bcc8774b808ce9d17bacd06e0c10c7f7e68"
+    },
     "packaging/experimental6-overlay.Dockerfile": {
       "bytes": 702,
       "sha256": "d2ebef44da13ccf38ab03ebedd73a9a84e1cebf8069f8f5ba8595ec253c50177"
@@ -195,7 +199,7 @@
     },
     "packaging/source-records/bridge/BUILD_PROVENANCE.json": {
       "bytes": 557,
-      "sha256": "8ff64e2e553155a68490fb4c17ebd9cf5080577543177ecd464e0d3f5cf1d809"
+      "sha256": "d52452f0b9eb08644b6037964c494d8ce1ef97757bacc4c82f651305517eea03"
     },
     "packaging/source-records/bridge/EXPERIMENTAL.md": {
       "bytes": 39543,
@@ -206,32 +210,32 @@
       "sha256": "b208eae7041fb7818ebd636d0778b49e242543be9a980ac9dcbaf98449660a2b"
     },
     "packaging/source-records/bridge/MODIFICATIONS.md": {
-      "bytes": 59968,
-      "sha256": "d11d0bd545be50c90fa3d0ad370b278e895e01cdb5f697a73ff8e746ef4b62e7"
+      "bytes": 60649,
+      "sha256": "959cc9578ba2ebd5e3c231203bd831e92dc85f6ccb69e364787c622e81732b3d"
     },
     "packaging/source-records/bridge/PUBLICATION.json": {
       "bytes": 213,
-      "sha256": "623c78a6690059ed72022e48535048d351a3b2b5b51e5b54935408cd661d5e6f"
+      "sha256": "8dbe048298b4c03b71823f60cb7299fd9abbba2c02a0c88a0d10f4bba3f52ccc"
     },
     "packaging/source-records/bridge/README.md": {
-      "bytes": 32888,
-      "sha256": "83d23c89cc0dd2fd5b1bc86636ade417305ec198f8c8b0ca9d992f35de91eb16"
+      "bytes": 33149,
+      "sha256": "f0bf918b459a54927fa40cc69d9917458ed660bce1c1d1a23c3d8a4e1a872e7c"
     },
     "packaging/source-records/bridge/RELEASE_NOTES.md": {
-      "bytes": 3306,
-      "sha256": "e9b5130d6b1830d93a55474b99134f2ecf8e70cd59389a8e55b1a12b2901891e"
+      "bytes": 2477,
+      "sha256": "bf24d397bef5589b2ff3059f4b8c3e71f10fe07073791352a7f038deaa48ee12"
     },
     "packaging/source-records/bridge/SOURCE_MANIFEST.json": {
-      "bytes": 33628,
-      "sha256": "9edf4f7f2c2a5d7bbc37e1120f9efe1ec4f9363e74cb997ab61a7d8d7ac58b59"
+      "bytes": 33784,
+      "sha256": "aad8998607f6fdf674d3c711420e078e905ab6c9f3f5dd8cefec7ee9f2192eee"
     },
     "packaging/source-records/bridge/package-lock.json": {
       "bytes": 26652,
-      "sha256": "03866f44225cc06c6fe09b81b6fc5533383885615f2c693b8a5c3da548e347d1"
+      "sha256": "18523c1e6c103618a18f86deaebde6500edd9ef140d106053bda58f767c01106"
     },
     "packaging/source-records/bridge/package.json": {
       "bytes": 1333,
-      "sha256": "56de7f8f402c73710d4779c4eea1205f4d1aa67e64c2a5daac3bfe0c81dff296"
+      "sha256": "e2ea946c15672bdf34e3305863ee73648a29dad28174997629bc87e5c6baf35e"
     },
     "packaging/source-records/sdk/AUTHORS": {
       "bytes": 146,
@@ -239,7 +243,7 @@
     },
     "packaging/source-records/sdk/BUILD_PROVENANCE.json": {
       "bytes": 125,
-      "sha256": "1cffa7e5d86679345c7fe66dd9b07fa9341df0a4ac137de3c8249cfc64d954d3"
+      "sha256": "3b728197ce141d26fd5ac54265483e6e2904a03ad5d527625f7bdbecc9c2aa02"
     },
     "packaging/source-records/sdk/EXPERIMENTAL.md": {
       "bytes": 33757,
@@ -250,32 +254,32 @@
       "sha256": "b208eae7041fb7818ebd636d0778b49e242543be9a980ac9dcbaf98449660a2b"
     },
     "packaging/source-records/sdk/MODIFICATIONS.md": {
-      "bytes": 84833,
-      "sha256": "79103aa422a51084b63f21f8ce1a8366fc7483c38f913ca49a5acd87c15a16e4"
+      "bytes": 85880,
+      "sha256": "5a48c9cf47332188c8fd6321521ad732396138eb521e3d9a9ff502d393551385"
     },
     "packaging/source-records/sdk/PUBLICATION.json": {
       "bytes": 213,
-      "sha256": "1d87210896a263cd8598b00e3051dc547bf38d0d45c0580ea107705053d83236"
+      "sha256": "277c06a4e002ea415c7aa5553167ffa39dbc24956fb5fdcf5df6fcc85ac45356"
     },
     "packaging/source-records/sdk/README.md": {
       "bytes": 24348,
-      "sha256": "b11a53839afcf1eb0adb9bbafe59ca949223f37b741647219b8131e2d3797f75"
+      "sha256": "9a4cc782baf77eb7ca5e7fb41e5e7383ec46a95c13253751641029f1cc537583"
     },
     "packaging/source-records/sdk/RELEASE_NOTES.md": {
-      "bytes": 3306,
-      "sha256": "e9b5130d6b1830d93a55474b99134f2ecf8e70cd59389a8e55b1a12b2901891e"
+      "bytes": 2477,
+      "sha256": "bf24d397bef5589b2ff3059f4b8c3e71f10fe07073791352a7f038deaa48ee12"
     },
     "packaging/source-records/sdk/SOURCE_MANIFEST.json": {
-      "bytes": 105843,
-      "sha256": "cbc490a117523aace260cef92ef48ee04a4080fe59efeb8b3ed6e48a6cf04a52"
+      "bytes": 106306,
+      "sha256": "20e1acdac428b9dfc4e9309dd08acc60bdc50917d2989e95f6179452613bd6ff"
     },
     "packaging/source-records/sdk/package-lock.json": {
       "bytes": 88834,
-      "sha256": "7414882ee25c3b37a496622af0c1ccf4f589559a1dec1304367997f8666dab0c"
+      "sha256": "7086c735e6a50861b63c8591db5df9391f81afa11d6b417821ec9ab4cd7dfdd5"
     },
     "packaging/source-records/sdk/package.json": {
       "bytes": 2994,
-      "sha256": "32e99a91e3c33a02eb55738ad9b59543b5079ae4ea6dcfb60c1faeaf4a96b859"
+      "sha256": "df91518954a32a94f6b9435a86a01165dfd80f466f37f432785f0a8fb8a355e5"
     },
     "packaging/verify-inputs.mjs": {
       "bytes": 3507,
@@ -287,7 +291,7 @@
     },
     "root/app/BUILD_PROVENANCE.json": {
       "bytes": 557,
-      "sha256": "8ff64e2e553155a68490fb4c17ebd9cf5080577543177ecd464e0d3f5cf1d809"
+      "sha256": "d52452f0b9eb08644b6037964c494d8ce1ef97757bacc4c82f651305517eea03"
     },
     "root/app/EXPERIMENTAL.md": {
       "bytes": 39543,
@@ -298,24 +302,24 @@
       "sha256": "b208eae7041fb7818ebd636d0778b49e242543be9a980ac9dcbaf98449660a2b"
     },
     "root/app/MODIFICATIONS.md": {
-      "bytes": 59968,
-      "sha256": "d11d0bd545be50c90fa3d0ad370b278e895e01cdb5f697a73ff8e746ef4b62e7"
+      "bytes": 60649,
+      "sha256": "959cc9578ba2ebd5e3c231203bd831e92dc85f6ccb69e364787c622e81732b3d"
     },
     "root/app/PUBLICATION.json": {
       "bytes": 213,
-      "sha256": "623c78a6690059ed72022e48535048d351a3b2b5b51e5b54935408cd661d5e6f"
+      "sha256": "8dbe048298b4c03b71823f60cb7299fd9abbba2c02a0c88a0d10f4bba3f52ccc"
     },
     "root/app/README.md": {
-      "bytes": 32888,
-      "sha256": "83d23c89cc0dd2fd5b1bc86636ade417305ec198f8c8b0ca9d992f35de91eb16"
+      "bytes": 33149,
+      "sha256": "f0bf918b459a54927fa40cc69d9917458ed660bce1c1d1a23c3d8a4e1a872e7c"
     },
     "root/app/RELEASE_NOTES.md": {
-      "bytes": 3306,
-      "sha256": "e9b5130d6b1830d93a55474b99134f2ecf8e70cd59389a8e55b1a12b2901891e"
+      "bytes": 2477,
+      "sha256": "bf24d397bef5589b2ff3059f4b8c3e71f10fe07073791352a7f038deaa48ee12"
     },
     "root/app/SOURCE_MANIFEST.json": {
-      "bytes": 33628,
-      "sha256": "9edf4f7f2c2a5d7bbc37e1120f9efe1ec4f9363e74cb997ab61a7d8d7ac58b59"
+      "bytes": 33784,
+      "sha256": "aad8998607f6fdf674d3c711420e078e905ab6c9f3f5dd8cefec7ee9f2192eee"
     },
     "root/app/bin/event-playback-probe-control.mjs": {
       "bytes": 9853,
@@ -347,7 +351,7 @@
     },
     "root/app/node_modules/@mega-yfue/eufy-sdk/BUILD_PROVENANCE.json": {
       "bytes": 125,
-      "sha256": "1cffa7e5d86679345c7fe66dd9b07fa9341df0a4ac137de3c8249cfc64d954d3"
+      "sha256": "3b728197ce141d26fd5ac54265483e6e2904a03ad5d527625f7bdbecc9c2aa02"
     },
     "root/app/node_modules/@mega-yfue/eufy-sdk/EXPERIMENTAL.md": {
       "bytes": 33757,
@@ -358,24 +362,24 @@
       "sha256": "b208eae7041fb7818ebd636d0778b49e242543be9a980ac9dcbaf98449660a2b"
     },
     "root/app/node_modules/@mega-yfue/eufy-sdk/MODIFICATIONS.md": {
-      "bytes": 84833,
-      "sha256": "79103aa422a51084b63f21f8ce1a8366fc7483c38f913ca49a5acd87c15a16e4"
+      "bytes": 85880,
+      "sha256": "5a48c9cf47332188c8fd6321521ad732396138eb521e3d9a9ff502d393551385"
     },
     "root/app/node_modules/@mega-yfue/eufy-sdk/PUBLICATION.json": {
       "bytes": 213,
-      "sha256": "1d87210896a263cd8598b00e3051dc547bf38d0d45c0580ea107705053d83236"
+      "sha256": "277c06a4e002ea415c7aa5553167ffa39dbc24956fb5fdcf5df6fcc85ac45356"
     },
     "root/app/node_modules/@mega-yfue/eufy-sdk/README.md": {
       "bytes": 24348,
-      "sha256": "b11a53839afcf1eb0adb9bbafe59ca949223f37b741647219b8131e2d3797f75"
+      "sha256": "9a4cc782baf77eb7ca5e7fb41e5e7383ec46a95c13253751641029f1cc537583"
     },
     "root/app/node_modules/@mega-yfue/eufy-sdk/RELEASE_NOTES.md": {
-      "bytes": 3306,
-      "sha256": "e9b5130d6b1830d93a55474b99134f2ecf8e70cd59389a8e55b1a12b2901891e"
+      "bytes": 2477,
+      "sha256": "bf24d397bef5589b2ff3059f4b8c3e71f10fe07073791352a7f038deaa48ee12"
     },
     "root/app/node_modules/@mega-yfue/eufy-sdk/SOURCE_MANIFEST.json": {
-      "bytes": 105843,
-      "sha256": "cbc490a117523aace260cef92ef48ee04a4080fe59efeb8b3ed6e48a6cf04a52"
+      "bytes": 106306,
+      "sha256": "20e1acdac428b9dfc4e9309dd08acc60bdc50917d2989e95f6179452613bd6ff"
     },
     "root/app/node_modules/@mega-yfue/eufy-sdk/dist/client/camera-health-ingress.d.ts": {
       "bytes": 3151,
@@ -394,12 +398,12 @@
       "sha256": "c2977a94c2a9a58d3b651084d54863522cef29e94e778f99b921f92a070b1af1"
     },
     "root/app/node_modules/@mega-yfue/eufy-sdk/dist/client/device-registry.d.ts": {
-      "bytes": 24351,
-      "sha256": "235c19b65b6dbce3eadc18212032833c5fd7f1297181e0edb9e9d5e48f44a18d"
+      "bytes": 24660,
+      "sha256": "3be962617104bef818ed04276f4ce593c5e1a1ba5ec47dc53fa7f6686d036c1b"
     },
     "root/app/node_modules/@mega-yfue/eufy-sdk/dist/client/eufy-mega.d.ts": {
-      "bytes": 89888,
-      "sha256": "aa4f10a8b9bbc3fddbcb41737d2e911e558f75cacae8df0dd3ec2274f589baa7"
+      "bytes": 91162,
+      "sha256": "14d7c5cca8f3461c07b5ed3fd28774448bf2aad8ca293b906e79173e853485e0"
     },
     "root/app/node_modules/@mega-yfue/eufy-sdk/dist/client/event-routing-diagnostics.d.ts": {
       "bytes": 1935,
@@ -410,8 +414,8 @@
       "sha256": "51b23a02e999f8ccdb3ec827f2ba2cbcacc22512d5b33fdf390e49f6036c60c9"
     },
     "root/app/node_modules/@mega-yfue/eufy-sdk/dist/client/index.d.ts": {
-      "bytes": 604,
-      "sha256": "bcfcc402c4d04bae7e6abed6a2342666da15a000d6a21794c2c04c5c6f7922db"
+      "bytes": 761,
+      "sha256": "0ed60997b5c8cd62b394e19212106636db555d6186b36b73d456b687027a70f3"
     },
     "root/app/node_modules/@mega-yfue/eufy-sdk/dist/client/inventory-evidence.d.ts": {
       "bytes": 2775,
@@ -442,8 +446,8 @@
       "sha256": "6e08c2ec2a57f82fea7cf8dab45c247e85658319cd92a0a8c49e19c175a54a9b"
     },
     "root/app/node_modules/@mega-yfue/eufy-sdk/dist/client/rtc-state.d.ts": {
-      "bytes": 1828,
-      "sha256": "0e063c76353d9945e25960c86787f55937666ff1625dd8365fde1b62ee8f1587"
+      "bytes": 1936,
+      "sha256": "ec96b101398804b47302eb29a46a3fcfa2dcfa7dd6bc748082c2fb07a9ad9cdd"
     },
     "root/app/node_modules/@mega-yfue/eufy-sdk/dist/client/state-evidence.d.ts": {
       "bytes": 4712,
@@ -456,6 +460,10 @@
     "root/app/node_modules/@mega-yfue/eufy-sdk/dist/client/types.d.ts": {
       "bytes": 27425,
       "sha256": "59cb9c7cf5b793e6e144a65e6ef5090266b4645700e6ebf438d715a3c95561e6"
+    },
+    "root/app/node_modules/@mega-yfue/eufy-sdk/dist/client/view-mode.d.ts": {
+      "bytes": 3254,
+      "sha256": "28e821a05eca66f5809a50aa49d7be96b8dcfd61a3d255a9370e449326f187d7"
     },
     "root/app/node_modules/@mega-yfue/eufy-sdk/dist/core/contracts.d.ts": {
       "bytes": 53076,
@@ -514,12 +522,12 @@
       "sha256": "119b0786f3804d4e074bd8ec7223fba5c289f22ffcc188f728409485c6b97739"
     },
     "root/app/node_modules/@mega-yfue/eufy-sdk/dist/index.js": {
-      "bytes": 1944399,
-      "sha256": "3e53811fa9d3ff9514b9b1b637860d7a9944dac0c74ed913fb508bc3a6cae96a"
+      "bytes": 1965137,
+      "sha256": "2edbdf497f25c44b3cc0ccf8e122776ead4f7127a9bd4a5369b69814b5a2c05f"
     },
     "root/app/node_modules/@mega-yfue/eufy-sdk/dist/index.js.map": {
-      "bytes": 4142060,
-      "sha256": "cff3a4b75401c1a0933a113912846400c8a3284f6ecbf60b8d958abf4996030b"
+      "bytes": 4181217,
+      "sha256": "980d4b45722a5999520428c5791a8e97ecd623d424aa5757436d86684a738386"
     },
     "root/app/node_modules/@mega-yfue/eufy-sdk/dist/model/capabilities/access.d.ts": {
       "bytes": 10314,
@@ -538,8 +546,8 @@
       "sha256": "833d1846005df3ae655eb49a33b8e320fbdcfdbcd4ab22e523b0190bf97468b3"
     },
     "root/app/node_modules/@mega-yfue/eufy-sdk/dist/model/capabilities/camera.d.ts": {
-      "bytes": 33155,
-      "sha256": "e0fec48d802b18b43d5d113cb51abfc479dc388bb8ecc9c48a6b9bb4098acbfe"
+      "bytes": 34547,
+      "sha256": "c0d0a1a4eb88e34278975121547d75640330b12f95695ac799de9aacfaa84cb4"
     },
     "root/app/node_modules/@mega-yfue/eufy-sdk/dist/model/capabilities/co.d.ts": {
       "bytes": 1946,
@@ -614,8 +622,8 @@
       "sha256": "779a514ffa2d285c0a195f364666ac064a18a457e6b72443162c72d5d6bda482"
     },
     "root/app/node_modules/@mega-yfue/eufy-sdk/dist/model/capabilities/rtsp.d.ts": {
-      "bytes": 13725,
-      "sha256": "80c494d4d197b2a5c337ad685c9f7aa4e4b8d15169de1c6fd5518619bda89089"
+      "bytes": 13625,
+      "sha256": "5fa100d40b921f140070d0648eef01b20c642f0657cba244495d8eeda76baf1a"
     },
     "root/app/node_modules/@mega-yfue/eufy-sdk/dist/model/capabilities/siren.d.ts": {
       "bytes": 10032,
@@ -674,16 +682,16 @@
       "sha256": "a6245292ffa562fd599da2307b94f7696c8353f375080f127fdf1e3eae4c3e70"
     },
     "root/app/node_modules/@mega-yfue/eufy-sdk/dist/model/device-family.d.ts": {
-      "bytes": 4776,
-      "sha256": "90163625319b9423b7ee7855653e88b1e3e862cc87ef643f9a918a919fbab162"
+      "bytes": 4933,
+      "sha256": "5a1e21c84c7f5d0cb87dc758d509b72d8af4bea1f626ccf2b2b1bcb26ff0ef8f"
     },
     "root/app/node_modules/@mega-yfue/eufy-sdk/dist/model/device-types.d.ts": {
       "bytes": 4729,
       "sha256": "8efd0a7c2fdfd1308ba6dc2da8533eeba6507b791cc5b91ca865cec1e329d67e"
     },
     "root/app/node_modules/@mega-yfue/eufy-sdk/dist/model/device.d.ts": {
-      "bytes": 23798,
-      "sha256": "d9cf23735eab7b0a0db0be176e7b398b359e6c65e43538609a0cf284cee4fde6"
+      "bytes": 23793,
+      "sha256": "26a614a4f0b7ec35b2f902bb9d5588bf262220022f5d3c114cb7d7e8a8d41563"
     },
     "root/app/node_modules/@mega-yfue/eufy-sdk/dist/model/index.d.ts": {
       "bytes": 3925,
@@ -1026,8 +1034,8 @@
       "sha256": "26b0e37fa9f866a4eb14963df551372d67607a4bd754a21cc49d0000a7085c7a"
     },
     "root/app/node_modules/@mega-yfue/eufy-sdk/dist/transport/rtc/command-router.d.ts": {
-      "bytes": 32133,
-      "sha256": "1eedd49a4d806f6fc0e45f9c51d05483526e8a19a14581ce6c66f032a551717b"
+      "bytes": 32219,
+      "sha256": "ff838d163f774533942e1cec8289106f55b5e375edc341586fc9b9700f901c46"
     },
     "root/app/node_modules/@mega-yfue/eufy-sdk/dist/transport/rtc/command-transport-evidence.d.ts": {
       "bytes": 812,
@@ -1189,6 +1197,10 @@
       "bytes": 6016,
       "sha256": "654d0fe7ebb4b1c97652127d8cd0534f1428bd0d342c03520988ed64dcd55083"
     },
+    "root/app/node_modules/@mega-yfue/eufy-sdk/dist/transport/rtc/view-mode-command.d.ts": {
+      "bytes": 319,
+      "sha256": "4e5852b6a4f11a9f8276b75bbc82037a062c0f170a5c68d86f50d6083303861b"
+    },
     "root/app/node_modules/@mega-yfue/eufy-sdk/dist/transport/stored-image-cache.d.ts": {
       "bytes": 1898,
       "sha256": "bef2eb55c6507c71a569582de2fa363b16e08f9344dd5be518b02af000cf7921"
@@ -1231,11 +1243,11 @@
     },
     "root/app/node_modules/@mega-yfue/eufy-sdk/package-lock.json": {
       "bytes": 88834,
-      "sha256": "7414882ee25c3b37a496622af0c1ccf4f589559a1dec1304367997f8666dab0c"
+      "sha256": "7086c735e6a50861b63c8591db5df9391f81afa11d6b417821ec9ab4cd7dfdd5"
     },
     "root/app/node_modules/@mega-yfue/eufy-sdk/package.json": {
       "bytes": 2994,
-      "sha256": "32e99a91e3c33a02eb55738ad9b59543b5079ae4ea6dcfb60c1faeaf4a96b859"
+      "sha256": "df91518954a32a94f6b9435a86a01165dfd80f466f37f432785f0a8fb8a355e5"
     },
     "root/app/node_modules/protobufjs/LICENSE": {
       "bytes": 1937,
@@ -1679,11 +1691,11 @@
     },
     "root/app/package-lock.json": {
       "bytes": 26652,
-      "sha256": "03866f44225cc06c6fe09b81b6fc5533383885615f2c693b8a5c3da548e347d1"
+      "sha256": "18523c1e6c103618a18f86deaebde6500edd9ef140d106053bda58f767c01106"
     },
     "root/app/package.json": {
       "bytes": 1333,
-      "sha256": "56de7f8f402c73710d4779c4eea1205f4d1aa67e64c2a5daac3bfe0c81dff296"
+      "sha256": "e2ea946c15672bdf34e3305863ee73648a29dad28174997629bc87e5c6baf35e"
     },
     "root/app/server.mjs": {
       "bytes": 3953,
@@ -1742,8 +1754,8 @@
       "sha256": "32156aa73420ba0a6a2bf80b04060b9befb84996bf3442c621d11cfb7becde70"
     },
     "root/app/src/device-view.mjs": {
-      "bytes": 36589,
-      "sha256": "e5b54d26a8b134d8b9d29113d7dfe813e99a154ef1aea25b46afdcc3856834c0"
+      "bytes": 37115,
+      "sha256": "27d64f85113cc53774e9e4a5336c2576ef7560ff6d61ceea6cf0c7318b83c722"
     },
     "root/app/src/diagnostics.mjs": {
       "bytes": 47643,
@@ -1794,8 +1806,8 @@
       "sha256": "3cbb1f4fcc5ff1975a4ba58240d04f5181d4240877bb96bd69faee64cd73ca36"
     },
     "root/app/src/http-routes.mjs": {
-      "bytes": 30124,
-      "sha256": "8788a2f58b2835ea2ee533afc265f50355f60cc720c5af2501c0c019130cc5ad"
+      "bytes": 32623,
+      "sha256": "21a884cb67be4f1ae93618bbd7f5b78105f7beafda9b23990a6dda04f71c0aa6"
     },
     "root/app/src/inventory-evidence.mjs": {
       "bytes": 3857,
@@ -1822,8 +1834,8 @@
       "sha256": "bf0170b2b8351d4617491907ebae5ea066bb5a8dfd770b189f59654877a23d05"
     },
     "root/app/src/pilot-log.mjs": {
-      "bytes": 11583,
-      "sha256": "4de82054f4ba1f0dbf8fde0b84d82441d064163f6e95e5e2281beaea8e9e0a35"
+      "bytes": 11683,
+      "sha256": "3af3c45705516c9c12c9fb262ee11eab77cbe37c9ee5ec52eb3e9862c793c1e6"
     },
     "root/app/src/power.mjs": {
       "bytes": 462,
@@ -1970,8 +1982,8 @@
       "sha256": "8986f17cd215b443abfc24d4670b944ac03b0b8bbb5f2656dd6af5b530285157"
     },
     "root/app/src/ws-server.mjs": {
-      "bytes": 28709,
-      "sha256": "4f91a5f4bba9f7e92f585132333866ee2c563b3a2497b1cde88ede9536498cf7"
+      "bytes": 29159,
+      "sha256": "3aa6bfaa43100b17f9020e518156aaf0c9077b0975b5ffc589e1ead8452f6f80"
     },
     "root/app/streams.mjs": {
       "bytes": 5520,
@@ -2093,6 +2105,18 @@
       "bytes": 6869,
       "sha256": "6034e424767f648a57bea7cc6651db0256ac66dd5df0b0a37731c67de8017103"
     },
+    "root/recipe/experimental19/Dockerfile": {
+      "bytes": 244,
+      "sha256": "223f644933ef9de9964e82cae3193bcc8774b808ce9d17bacd06e0c10c7f7e68"
+    },
+    "root/recipe/experimental19/wrapper/eufy_sdk_s1/config.yaml.recorded": {
+      "bytes": 1810,
+      "sha256": "b1e80c03f98a0a9db08c647a622e4f6c821a4948fb3586a70f1ea6244018d280"
+    },
+    "root/recipe/experimental19/wrapper/run.sh": {
+      "bytes": 6869,
+      "sha256": "6034e424767f648a57bea7cc6651db0256ac66dd5df0b0a37731c67de8017103"
+    },
     "root/run.sh": {
       "bytes": 6869,
       "sha256": "6034e424767f648a57bea7cc6651db0256ac66dd5df0b0a37731c67de8017103"
@@ -2106,16 +2130,16 @@
       "sha256": "93b7901215c90b4b07905d867ec6ac1e1764299a1f1114f97fdbf2fefac757aa"
     },
     "root/usr/share/licenses/eufy/SOURCE_ACCESS.md": {
-      "bytes": 5397,
-      "sha256": "a2a85983747d8aeb4c4037654588491ccc3caebc8e4c9016750dfdae153c190d"
+      "bytes": 5973,
+      "sha256": "0245c31abddc60be7200dff8dc3fe8d7b87cf20aa333078f9e870191aa583f8b"
     },
     "root/usr/share/licenses/eufy/SOURCE_COMPONENTS.json": {
       "bytes": 2222,
-      "sha256": "9badaf2f243d73a45d074e483e398a25691eaa20c0642ba544479aa83ab0371f"
+      "sha256": "3d3412781049ee5b69b272f25b6d53cae2ba83a54d4a8caa614b6ce21a82e896"
     },
     "root/usr/share/licenses/eufy/bridge/BUILD_PROVENANCE.json": {
       "bytes": 557,
-      "sha256": "8ff64e2e553155a68490fb4c17ebd9cf5080577543177ecd464e0d3f5cf1d809"
+      "sha256": "d52452f0b9eb08644b6037964c494d8ce1ef97757bacc4c82f651305517eea03"
     },
     "root/usr/share/licenses/eufy/bridge/EXPERIMENTAL.md": {
       "bytes": 39543,
@@ -2126,32 +2150,32 @@
       "sha256": "b208eae7041fb7818ebd636d0778b49e242543be9a980ac9dcbaf98449660a2b"
     },
     "root/usr/share/licenses/eufy/bridge/MODIFICATIONS.md": {
-      "bytes": 59968,
-      "sha256": "d11d0bd545be50c90fa3d0ad370b278e895e01cdb5f697a73ff8e746ef4b62e7"
+      "bytes": 60649,
+      "sha256": "959cc9578ba2ebd5e3c231203bd831e92dc85f6ccb69e364787c622e81732b3d"
     },
     "root/usr/share/licenses/eufy/bridge/PUBLICATION.json": {
       "bytes": 213,
-      "sha256": "623c78a6690059ed72022e48535048d351a3b2b5b51e5b54935408cd661d5e6f"
+      "sha256": "8dbe048298b4c03b71823f60cb7299fd9abbba2c02a0c88a0d10f4bba3f52ccc"
     },
     "root/usr/share/licenses/eufy/bridge/README.md": {
-      "bytes": 32888,
-      "sha256": "83d23c89cc0dd2fd5b1bc86636ade417305ec198f8c8b0ca9d992f35de91eb16"
+      "bytes": 33149,
+      "sha256": "f0bf918b459a54927fa40cc69d9917458ed660bce1c1d1a23c3d8a4e1a872e7c"
     },
     "root/usr/share/licenses/eufy/bridge/RELEASE_NOTES.md": {
-      "bytes": 3306,
-      "sha256": "e9b5130d6b1830d93a55474b99134f2ecf8e70cd59389a8e55b1a12b2901891e"
+      "bytes": 2477,
+      "sha256": "bf24d397bef5589b2ff3059f4b8c3e71f10fe07073791352a7f038deaa48ee12"
     },
     "root/usr/share/licenses/eufy/bridge/SOURCE_MANIFEST.json": {
-      "bytes": 33628,
-      "sha256": "9edf4f7f2c2a5d7bbc37e1120f9efe1ec4f9363e74cb997ab61a7d8d7ac58b59"
+      "bytes": 33784,
+      "sha256": "aad8998607f6fdf674d3c711420e078e905ab6c9f3f5dd8cefec7ee9f2192eee"
     },
     "root/usr/share/licenses/eufy/bridge/package-lock.json": {
       "bytes": 26652,
-      "sha256": "03866f44225cc06c6fe09b81b6fc5533383885615f2c693b8a5c3da548e347d1"
+      "sha256": "18523c1e6c103618a18f86deaebde6500edd9ef140d106053bda58f767c01106"
     },
     "root/usr/share/licenses/eufy/bridge/package.json": {
       "bytes": 1333,
-      "sha256": "56de7f8f402c73710d4779c4eea1205f4d1aa67e64c2a5daac3bfe0c81dff296"
+      "sha256": "e2ea946c15672bdf34e3305863ee73648a29dad28174997629bc87e5c6baf35e"
     },
     "root/usr/share/licenses/eufy/eufy-sdk-0.2.1-s1.experimental.15-source.tar.gz": {
       "bytes": 1839203,
@@ -2168,6 +2192,10 @@
     "root/usr/share/licenses/eufy/eufy-sdk-0.2.1-s1.experimental.18-source.tar.gz": {
       "bytes": 1962042,
       "sha256": "0eab8ece1e4afe19a3d4ad6fbcec321b88e1dc61d3226be747722768d14ace45"
+    },
+    "root/usr/share/licenses/eufy/eufy-sdk-0.2.1-s1.experimental.19-source.tar.gz": {
+      "bytes": 1973899,
+      "sha256": "ff30e2aca9086d9fd0c2eb333107c0af009666f5a850a90cfccc344fccce87cf"
     },
     "root/usr/share/licenses/eufy/eufy-sdk-LICENSE": {
       "bytes": 11339,
@@ -2241,6 +2269,10 @@
       "bytes": 622312,
       "sha256": "7fd014608415864e87589f47fd9d01156ff1f84244c5f44f5b5078c54df9f503"
     },
+    "root/usr/share/licenses/eufy/ha-eufy-sdk-bridge-0.3.1-s1.experimental.19-source.tar.gz": {
+      "bytes": 625911,
+      "sha256": "bf9090b1e837d64f2be45edb31003fac8f473c0c478836e820b59fa719071c4f"
+    },
     "root/usr/share/licenses/eufy/history/experimental12-SOURCE_ACCESS.md": {
       "bytes": 242,
       "sha256": "0ce58ee8c23788dc9566618491df754953e2bf211fdc6f44d41bb2ff5e158d52"
@@ -2267,7 +2299,7 @@
     },
     "root/usr/share/licenses/eufy/sdk/BUILD_PROVENANCE.json": {
       "bytes": 125,
-      "sha256": "1cffa7e5d86679345c7fe66dd9b07fa9341df0a4ac137de3c8249cfc64d954d3"
+      "sha256": "3b728197ce141d26fd5ac54265483e6e2904a03ad5d527625f7bdbecc9c2aa02"
     },
     "root/usr/share/licenses/eufy/sdk/EXPERIMENTAL.md": {
       "bytes": 33757,
@@ -2278,32 +2310,32 @@
       "sha256": "b208eae7041fb7818ebd636d0778b49e242543be9a980ac9dcbaf98449660a2b"
     },
     "root/usr/share/licenses/eufy/sdk/MODIFICATIONS.md": {
-      "bytes": 84833,
-      "sha256": "79103aa422a51084b63f21f8ce1a8366fc7483c38f913ca49a5acd87c15a16e4"
+      "bytes": 85880,
+      "sha256": "5a48c9cf47332188c8fd6321521ad732396138eb521e3d9a9ff502d393551385"
     },
     "root/usr/share/licenses/eufy/sdk/PUBLICATION.json": {
       "bytes": 213,
-      "sha256": "1d87210896a263cd8598b00e3051dc547bf38d0d45c0580ea107705053d83236"
+      "sha256": "277c06a4e002ea415c7aa5553167ffa39dbc24956fb5fdcf5df6fcc85ac45356"
     },
     "root/usr/share/licenses/eufy/sdk/README.md": {
       "bytes": 24348,
-      "sha256": "b11a53839afcf1eb0adb9bbafe59ca949223f37b741647219b8131e2d3797f75"
+      "sha256": "9a4cc782baf77eb7ca5e7fb41e5e7383ec46a95c13253751641029f1cc537583"
     },
     "root/usr/share/licenses/eufy/sdk/RELEASE_NOTES.md": {
-      "bytes": 3306,
-      "sha256": "e9b5130d6b1830d93a55474b99134f2ecf8e70cd59389a8e55b1a12b2901891e"
+      "bytes": 2477,
+      "sha256": "bf24d397bef5589b2ff3059f4b8c3e71f10fe07073791352a7f038deaa48ee12"
     },
     "root/usr/share/licenses/eufy/sdk/SOURCE_MANIFEST.json": {
-      "bytes": 105843,
-      "sha256": "cbc490a117523aace260cef92ef48ee04a4080fe59efeb8b3ed6e48a6cf04a52"
+      "bytes": 106306,
+      "sha256": "20e1acdac428b9dfc4e9309dd08acc60bdc50917d2989e95f6179452613bd6ff"
     },
     "root/usr/share/licenses/eufy/sdk/package-lock.json": {
       "bytes": 88834,
-      "sha256": "7414882ee25c3b37a496622af0c1ccf4f589559a1dec1304367997f8666dab0c"
+      "sha256": "7086c735e6a50861b63c8591db5df9391f81afa11d6b417821ec9ab4cd7dfdd5"
     },
     "root/usr/share/licenses/eufy/sdk/package.json": {
       "bytes": 2994,
-      "sha256": "32e99a91e3c33a02eb55738ad9b59543b5079ae4ea6dcfb60c1faeaf4a96b859"
+      "sha256": "df91518954a32a94f6b9435a86a01165dfd80f466f37f432785f0a8fb8a355e5"
     },
     "run.sh": {
       "bytes": 6869,

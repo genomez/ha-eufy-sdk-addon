@@ -1,10 +1,10 @@
-# S1 experimental.18 — Migration and rollback
+# S1 experimental.19 — Migration and rollback
 
-Pair add-on `0.4.1-s1.experimental.18`, integration `0.3.1-s1.experimental.18`, bridge `0.3.1-s1.experimental.18`, and SDK `0.2.1-s1.experimental.18`.
+Pair add-on `0.4.1-s1.experimental.19`, integration `0.3.1-s1.experimental.19`, bridge `0.3.1-s1.experimental.19`, and SDK `0.2.1-s1.experimental.19`.
 
-[Runtime release](https://github.com/genomez/ha-eufy-sdk-addon/releases/tag/s1-runtime-0.4.1.experimental.18) · [Integration release](https://github.com/genomez/ha-eufy-sdk/releases/tag/0.3.1-s1.experimental.18)
+[Runtime release](https://github.com/genomez/ha-eufy-sdk-addon/releases/tag/s1-runtime-0.4.1.experimental.19) · [Integration release](https://github.com/genomez/ha-eufy-sdk/releases/tag/0.3.1-s1.experimental.19)
 
-Back up the existing integration and add-on, including configuration. Keep one bridge using the account and stop the previous bridge before starting its replacement. Reconfigure the existing integration entry if the bridge hostname changes. Keep the previous paired versions and backups for rollback. Follow the [configuration guide](eufy_sdk_s1/DOCS.md) and [integration installation guide](https://github.com/genomez/ha-eufy-sdk/blob/0.3.1-s1.experimental.18/INSTALL.md).
+Back up the existing integration and add-on, including configuration. Keep one bridge using the account and stop the previous bridge before starting its replacement. Reconfigure the existing integration entry if the bridge hostname changes. Keep the previous paired versions and backups for rollback. Follow the [configuration guide](eufy_sdk_s1/DOCS.md) and [integration installation guide](https://github.com/genomez/ha-eufy-sdk/blob/0.3.1-s1.experimental.19/INSTALL.md).
 
 ## Upgrade
 

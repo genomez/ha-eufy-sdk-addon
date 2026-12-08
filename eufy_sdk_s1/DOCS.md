@@ -1,3 +1,7 @@
+# S1 experimental.19 add-on configuration
+
+Pair add-on `0.4.1-s1.experimental.19` with integration `0.3.1-s1.experimental.19`. See the [release notes](../RELEASE_NOTES.md) for the upgrade details.
+
 # S1 experimental.18 add-on configuration
 
 Packages the paired SDK and bridge with the corresponding source and retained dependency notices. See the [release notes](../RELEASE_NOTES.md).
