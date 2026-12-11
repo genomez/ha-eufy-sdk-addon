@@ -2,28 +2,28 @@
   "version": "0.4.1-s1.experimental.20",
   "base": "ghcr.io/genomez/eufy-sdk-s1-amd64@sha256:3f28d98fefd9ddab0032921586f2b009e931c841e277a4ebd86a76471444f517",
   "sourceCommits": {
-    "eufy-sdk": "a149c5c0bd193b10a6cbe628c19103a7620d2542",
-    "ha-eufy-sdk-bridge": "ef0cb160158dcaae557f47ede588545a752d9cab",
-    "ha-eufy-sdk": "631eb84395fc0f63fef692cb4ef044586194df62"
+    "eufy-sdk": "92806c20a468826dcd90657e36fa969b98654b19",
+    "ha-eufy-sdk-bridge": "6c2d605a0b5e9d0c4b359067f5e84ae0ac377c50",
+    "ha-eufy-sdk": "b90bc978043d6bdfee988715f37ca906eb069901"
   },
   "sdkArtifact": {
     "schemaVersion": 1,
     "version": "0.2.1-s1.experimental.20",
-    "sdkCommit": "a149c5c0bd193b10a6cbe628c19103a7620d2542",
+    "sdkCommit": "92806c20a468826dcd90657e36fa969b98654b19",
     "filename": "genomez-eufy-sdk-0.2.1-s1.experimental.20.tgz",
-    "bytes": 2217834,
-    "sha256": "2f65c6f176b071f12d8012105db224d90b5d941294d604c26b08296fb56b9f70",
-    "integrity": "sha512-566IU6ZJJzM2wAbOkXPteQUqLdCqnAnliZlUK8NNKVsvSO6MDl86+TDsclMgrahr8Ynm17mFJAN4wWYUtd54KA==",
+    "bytes": 2217830,
+    "sha256": "f8253b08a827e849cd0c32283ae6e2adb24890f1935d84be9ccbfeb7d4c38923",
+    "integrity": "sha512-C4iW49/a0ye+Oq4kUIG3wOUGRc7vCxjA5JUq+qihWcLvi7AmbfzrHBcjy9wvmM7zf1POSl/0XcHV5e9kkPWrbg==",
     "bundleSha256": "72835a485cdd69ad5dbc68e6c5edbbcdd5fee2eb8872d94e474f90c64bb83135"
   },
   "correspondingSource": {
     "eufy-sdk-0.2.1-s1.experimental.20-source.tar.gz": {
-      "bytes": 1979649,
-      "sha256": "3fcdbe3475a59db0776692a086a30e96df7384da4b49bc46d9f5d50f8716917d"
+      "bytes": 1979698,
+      "sha256": "79b6c411808e1f818d51dd0e39700cf3195474640f0528165ffd5933fc97c204"
     },
     "ha-eufy-sdk-bridge-0.3.1-s1.experimental.20-source.tar.gz": {
-      "bytes": 629308,
-      "sha256": "acdca67afaf3b562acb4116256cc725650d03bea4837e678cdb05c49831c1661"
+      "bytes": 629374,
+      "sha256": "29807623bf9018097c72aaf4d6579973c8fa544d09175530f433f14c57a499d3"
     }
   },
   "inheritedSources": {
