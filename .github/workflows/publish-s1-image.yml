@@ -22,9 +22,9 @@ jobs:
       GH_TOKEN: ${{ github.token }}
       GH_REPO: genomez/ha-eufy-sdk-addon
       RELEASE_TAG: s1-runtime-0.4.1.experimental.20
-      IMAGE_ID: sha256:448ab75521e83c995212f43fb41f8e563fe4bbde4a467596991b127ca16235d5
+      IMAGE_ID: sha256:3e963f94201396d56057218e704cbfc687478e24b214c3482ed6432cc5997e69
       IMAGE_TAG: ghcr.io/genomez/eufy-sdk-s1-amd64:0.4.1-s1.experimental.20
-      IMAGE_LAYERS: '["sha256:04d250f6eeaf2011583ac6a048be58eb54b859892b396d87a9f6c3e57c64f592", "sha256:5f70bf18a086007016e948b04aed3b82103a36bea41755b6cddfaf10ace3c6ef", "sha256:839a6160c64da9f9b45d5402fb7b27d90f543636fd6f2d760adfc7ea0f33221c", "sha256:b9847a793e9262e1995513dd0178da54d2449d4ce4810bb9de60d9eeaae29e4d", "sha256:4ad74f8e6fa38fa218a20a3adeccec0f41491853e8de1c9ad9f0aa0134661093"]'
+      IMAGE_LAYERS: '["sha256:04d250f6eeaf2011583ac6a048be58eb54b859892b396d87a9f6c3e57c64f592", "sha256:5f70bf18a086007016e948b04aed3b82103a36bea41755b6cddfaf10ace3c6ef", "sha256:839a6160c64da9f9b45d5402fb7b27d90f543636fd6f2d760adfc7ea0f33221c", "sha256:b9847a793e9262e1995513dd0178da54d2449d4ce4810bb9de60d9eeaae29e4d", "sha256:21101bfb6f7ab08c185df123e0988edc346e26dd1cf5872b5f0948075f6c121e"]'
       INTEGRATION_RELEASE_TAG: 0.3.1-s1.experimental.20
     steps:
       - name: Verify source delivery and load the accepted image
@@ -33,7 +33,7 @@ jobs:
           set -euo pipefail
           python3 - <<'PY'
           import json, os, re, subprocess
-          sources = {'eufy-sdk': 'a149c5c0bd193b10a6cbe628c19103a7620d2542', 'ha-eufy-sdk-bridge': 'ef0cb160158dcaae557f47ede588545a752d9cab', 'ha-eufy-sdk': '631eb84395fc0f63fef692cb4ef044586194df62'}
+          sources = {'eufy-sdk': '92806c20a468826dcd90657e36fa969b98654b19', 'ha-eufy-sdk-bridge': '6c2d605a0b5e9d0c4b359067f5e84ae0ac377c50', 'ha-eufy-sdk': 'b90bc978043d6bdfee988715f37ca906eb069901'}
           for repo, expected in sources.items():
               actual = json.loads(subprocess.check_output(['gh', 'api', 'repos/genomez/' + repo + '/git/ref/heads/s1-experimental']))['object']['sha']
               assert actual == expected, 'Publication source head changed: ' + repo
@@ -77,21 +77,21 @@ jobs:
           releases = [
               (os.environ['GH_REPO'], os.environ['RELEASE_TAG'], Path('.'), {
                   'PRIVACY.md': (594, '929898443e6bb2f8b782b50ab6efba7f6ae33b7c7d1fa5d793ef1804e015fb0e'),
-                  'README.md': (1158, '309ea26a75845d15732dec61b925d0f6f0c62229793ad23a38fbdbd7a3df29bb'),
+                  'README.md': (1158, '55f6571973407130bce0d48a820936ce6625a3d1a50c15d108b6791e065d9b57'),
                   'REBUILD.md': (1580, 'fc9c2270a286beb19964eab16b70144fc9057795ff52beeac652ee575701c7ca'),
-                  'RELEASE_NOTES.md': (2355, '349fd4c595a557c041c546664a91328108b84aad8a612149cee3585b38461d97'),
-                  'SHA256SUMS': (1270, '1a8c29b2c22c64a02842535769059f252cc8dfd84a5bf09e4aec719b5739d95e'),
-                  'ZIP_CONTENTS.json': (12900, 'a1763647fbd608743fc65924d3e1921848a3e9f7562e6727061128e8d0c532e3'),
-                  'eufy-sdk-0.2.1-s1.experimental.20-source.tar.gz': (1979649, '3fcdbe3475a59db0776692a086a30e96df7384da4b49bc46d9f5d50f8716917d'),
-                  'experimental-bridge-image.tar': (759661568, 'd615138a8d4dbe3769758737b06e2f9a7eb21483f46fe084779ada3239fbbaa6'),
-                  'final-context.tar': (28538880, '8bd6ec49590f840c5a9f171f122939e6e91b3f026f7b06dae6679e9e8488ca12'),
-                  'genomez-eufy-sdk-0.2.1-s1.experimental.20.tgz': (2217834, '2f65c6f176b071f12d8012105db224d90b5d941294d604c26b08296fb56b9f70'),
-                  'genomez-ha-eufy-sdk-bridge-0.3.1-s1.experimental.20.tgz': (270057, '317ec602015458937cd929fe342c2d66b4ffc6408cc7beabf47abd71a8a507a5'),
-                  'ha-eufy-sdk-bridge-0.3.1-s1.experimental.20-source.tar.gz': (629308, 'acdca67afaf3b562acb4116256cc725650d03bea4837e678cdb05c49831c1661'),
+                  'RELEASE_NOTES.md': (2517, 'fb3345ca0e733541f20774b07d52f1982f432c78f0718486db9f3c42965662b4'),
+                  'SHA256SUMS': (1270, '456b8e3a32173cfd84e233f78a2fa84557a6e7325d440530be702c89b72ff9b6'),
+                  'ZIP_CONTENTS.json': (12900, 'f6c194a9362c813802cda87a68082c3c2f42876d0d2d809bac2eec489c0bfc33'),
+                  'eufy-sdk-0.2.1-s1.experimental.20-source.tar.gz': (1979698, '79b6c411808e1f818d51dd0e39700cf3195474640f0528165ffd5933fc97c204'),
+                  'experimental-bridge-image.tar': (759661568, '2b1bf7d365545fbc2df0f3b744fb890659c2fd5cda4da9846e96d50fd78197ea'),
+                  'final-context.tar': (28538880, '37d608c8d43237084f925cef8a7ae5933b2e76ccc63cce2ae7f625c8f17f8b8f'),
+                  'genomez-eufy-sdk-0.2.1-s1.experimental.20.tgz': (2217830, 'f8253b08a827e849cd0c32283ae6e2adb24890f1935d84be9ccbfeb7d4c38923'),
+                  'genomez-ha-eufy-sdk-bridge-0.3.1-s1.experimental.20.tgz': (270054, 'a9caf5783124fee014ea4a5f8a355b6c276a61c4311da7848ded78769f3f6ed5'),
+                  'ha-eufy-sdk-bridge-0.3.1-s1.experimental.20-source.tar.gz': (629374, '29807623bf9018097c72aaf4d6579973c8fa544d09175530f433f14c57a499d3'),
               }),
               ('genomez/ha-eufy-sdk', os.environ['INTEGRATION_RELEASE_TAG'], Path('integration'), {
-                  'eufy-sdk-s1-0.3.1-s1.experimental.20.zip': (1146619, '3fe24414ed613bdaa508503fac72606387a692c0235d4ce24a662af0de0cb82a'),
-                  'eufy-sdk-s1-0.3.1-s1.experimental.20.zip.sha256': (107, 'c5a5aeb5c44e0dee72bc948c69b10545a2ceea9620cac4c59f3ee29a8fabe87d'),
+                  'eufy-sdk-s1-0.3.1-s1.experimental.20.zip': (1146945, '076b93262a4cadd05fd529e33f4076285e17ab9a9fb76a0a7d466acecefe5677'),
+                  'eufy-sdk-s1-0.3.1-s1.experimental.20.zip.sha256': (107, 'ea7ca2b4e07e8ffccc8b529705ab45a275822f5c7dac0c2a1c1865b0b9c4ea34'),
               }),
           ]
           for repo, tag, directory, expected in releases:
