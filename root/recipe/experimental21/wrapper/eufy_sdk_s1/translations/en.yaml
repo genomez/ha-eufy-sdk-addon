@@ -1,10 +1,10 @@
 configuration:
   rtc_renewal_burst_pause:
-    name: Pause RTC renewal during command bursts
-    description: Briefly defers routine renewal while eligible grant-only commands are active. Enabled by default.
+    name: Pause connection renewal after repeated failures
+    description: When three connection renewals in a row are accepted by the HomeBase but never completed, the bridge skips the next two attempts so the working connection is left alone for longer. On by default.
   rtc_outage_retry_cap:
-    name: Shorter RTC outage retry cap
-    description: Caps the wait between outage recovery attempts at 120 seconds instead of 300 seconds. Disabled by default.
+    name: Shorter wait between outage reconnect attempts
+    description: During an outage, waits at most 120 seconds between reconnect attempts, down from 300. It only has an effect when rtc_state_refresh_ms is on and below 300000, and waits are never shorter than that interval. Off by default.
   extra_playback_models:
     name: Extra playback camera models
     description: >-

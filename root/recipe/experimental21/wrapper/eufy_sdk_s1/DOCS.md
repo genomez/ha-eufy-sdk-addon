@@ -12,8 +12,8 @@ Back up the existing integration and add-on, including configuration. Keep one b
 
 ## RTC recovery options
 
-- `rtc_renewal_burst_pause: true` briefly defers routine RTC renewal during a burst of grant-only commands when the connection has recent owner proof and sufficient lease time.
-- `rtc_outage_retry_cap: false` keeps the 300-second cap between outage recovery attempts. Set it to `true` to use a 120-second cap.
+- **`rtc_renewal_burst_pause`**. When three connection renewals in a row are accepted by the HomeBase but never completed, the bridge skips the next two attempts so the working connection is left alone for longer. On by default.
+- **`rtc_outage_retry_cap`**. During an outage, waits at most 120 seconds between reconnect attempts, down from 300. It only has an effect when `rtc_state_refresh_ms` is on and below 300000, and waits are never shorter than that interval. Off by default.
 
 Restart the add-on after changing either option.
 
