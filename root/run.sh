@@ -23,7 +23,7 @@ export BRIDGE_HOST="0.0.0.0"
 export EUFY_POLL_MS="$(jq -r '.poll_ms // 600000' "$OPTS")"
 export BRIDGE_RTC_STATE_REFRESH_MS="$(jq -r '.rtc_state_refresh_ms // 0' "$OPTS")"
 # Keep the option defaults when an older Supervisor options file omits these keys.
-export EUFY_RTC_RENEWAL_BURST_PAUSE="$(jq -r 'if .rtc_renewal_burst_pause == false then "0" else "1" end' "$OPTS")"
+export EUFY_RTC_RENEWAL_BURST_PAUSE="$(jq -r 'if (has("rtc_renewal_burst_pause") | not) or .rtc_renewal_burst_pause == true then "1" else "0" end' "$OPTS")"
 export EUFY_RTC_OUTAGE_RETRY_CAP="$(jq -r 'if .rtc_outage_retry_cap == true then "1" else "0" end' "$OPTS")"
 # Strict opt-in; inherited environment cannot enable storage when the option is off.
 export BRIDGE_S1_STORAGE_TELEMETRY="$(jq -r 'if .s1_storage_telemetry == true then "1" else "0" end' "$OPTS")"

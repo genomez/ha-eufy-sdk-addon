@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "version": "0.3.1-s1.experimental.21",
   "publishedBase": "6c2d605a0b5e9d0c4b359067f5e84ae0ac377c50",
-  "integrationCommit": "aefce9a1bfb56bb9fd2e0711a3c4a6f1ebf3c82d",
+  "integrationCommit": "741e23d19bf5b03052f116cd0b65e3a1be5d688f",
   "sdkCommit": "379b5856ed4b0cb8b43590d89f027484659828bc",
   "sdkArchiveSha256": "d38b90a0d34ad0451c6d3aa75938e801d9c2ef221251cd8df12077189b253c8c",
   "sdkArchiveIntegrity": "sha512-XcEdrLKuCr/X1dblubafHkmoP48eOepdDyFGTIuwnHDQ03N3+F7r7B4nQ4aFRZUTPVSt16wJyE8zr4guyZrTfg==",
@@ -30,7 +30,7 @@
     },
     "BUILD_PROVENANCE.json": {
       "bytes": 642,
-      "sha256": "e41c4b7b75363baf4920567081bd91dd8164627c860f8292c878504aa09fd299"
+      "sha256": "06966899ee87fbba58a974caf8aae1a1bad178856ae329663914b51a0ef064a4"
     },
     "CONTRIBUTING.md": {
       "bytes": 974,

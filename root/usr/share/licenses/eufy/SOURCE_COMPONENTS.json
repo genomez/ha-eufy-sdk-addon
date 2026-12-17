@@ -3,8 +3,8 @@
   "base": "ghcr.io/genomez/eufy-sdk-s1-amd64@sha256:3f28d98fefd9ddab0032921586f2b009e931c841e277a4ebd86a76471444f517",
   "sourceCommits": {
     "eufy-sdk": "379b5856ed4b0cb8b43590d89f027484659828bc",
-    "ha-eufy-sdk-bridge": "3833d96c3d98de075ea7860adb6ab43df05f9f78",
-    "ha-eufy-sdk": "aefce9a1bfb56bb9fd2e0711a3c4a6f1ebf3c82d"
+    "ha-eufy-sdk-bridge": "a0ad49e1f33b5164eaede157812fa53ab7941e87",
+    "ha-eufy-sdk": "741e23d19bf5b03052f116cd0b65e3a1be5d688f"
   },
   "sdkArtifact": {
     "schemaVersion": 1,
@@ -23,7 +23,7 @@
     },
     "ha-eufy-sdk-bridge-0.3.1-s1.experimental.21-source.tar.gz": {
       "bytes": 637196,
-      "sha256": "288a56c03d3cf35c9814bbd1ad548255fee3667b8f1a7a04282cf585da4f5a11"
+      "sha256": "8f1024e301d5adb405ddd7892b980c49583a768ee561308d4aeba5f9a45d07c3"
     }
   },
   "inheritedSources": {

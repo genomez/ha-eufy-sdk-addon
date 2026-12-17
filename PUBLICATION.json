@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "version": "0.4.1-s1.experimental.21",
-  "bridgeCommit": "3833d96c3d98de075ea7860adb6ab43df05f9f78",
-  "integrationCommit": "aefce9a1bfb56bb9fd2e0711a3c4a6f1ebf3c82d",
+  "bridgeCommit": "a0ad49e1f33b5164eaede157812fa53ab7941e87",
+  "integrationCommit": "741e23d19bf5b03052f116cd0b65e3a1be5d688f",
   "sdkCommit": "379b5856ed4b0cb8b43590d89f027484659828bc",
   "sdkArchiveSha256": "d38b90a0d34ad0451c6d3aa75938e801d9c2ef221251cd8df12077189b253c8c",
   "sdkArchiveIntegrity": "sha512-XcEdrLKuCr/X1dblubafHkmoP48eOepdDyFGTIuwnHDQ03N3+F7r7B4nQ4aFRZUTPVSt16wJyE8zr4guyZrTfg==",

@@ -14,7 +14,7 @@ On T8416 cameras paired with HomeBase S1, a Privacy switch replaces the read-onl
 
 ## Rollback to experimental.20
 
-Set **Lens zoom** to **1x**, or to the intended level, before rolling back if you want to leave the camera at that setting. Roll back the add-on and integration together to experimental.20, then restart Home Assistant. The camera may retain the last level applied. Home Assistant lists the Lens zoom entities as no longer provided. You can remove those entries under Settings → Devices & services → Entities. The View Mode selects from experimental.20 remain available.
+Roll back the add-on and integration together to experimental.20, then restart Home Assistant. Lens zoom and View Mode remain available.
 
 ## Earlier releases
 
