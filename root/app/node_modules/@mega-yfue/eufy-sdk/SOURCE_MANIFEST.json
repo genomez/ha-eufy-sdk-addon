@@ -37,7 +37,7 @@
     },
     "BUILD_PROVENANCE.json": {
       "bytes": 125,
-      "sha256": "6a724aa7b89345ca65814693b5016892ed08f83e31065c40ec1ee78049146157"
+      "sha256": "367c36e1195f20de4a8c5f3c853a7c3109144bdc6819b46cdd05c33b0ccd1c0c"
     },
     "CONTRIBUTING.md": {
       "bytes": 9910,
@@ -64,8 +64,8 @@
       "sha256": "995fab5888b148996f9bb2fbf083c1b08241b732b64f26e631f4e3d39fd9f429"
     },
     "README.md": {
-      "bytes": 24348,
-      "sha256": "18e07309b58d9487e62ea4ea12b46c541aa9993cc4ca107239617ccce5643fe1"
+      "bytes": 24356,
+      "sha256": "05fd85280c8807b1f1a9a59fb398db056a30ecdd58e8204cac785d26548ef1ca"
     },
     "RELEASE_NOTES.md": {
       "bytes": 1999,
@@ -2636,5 +2636,5 @@
       "sha256": "dde2b5092ba3ff70c627925994bdc370cba7a45b0a7663b81e405d6cd0e746f6"
     }
   },
-  "sdkCommit": "379b5856ed4b0cb8b43590d89f027484659828bc"
+  "sdkCommit": "868b2322cbac7b336c88ebeacebd34715befbe3a"
 }

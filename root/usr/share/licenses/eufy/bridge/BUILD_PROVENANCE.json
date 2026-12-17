@@ -4,8 +4,8 @@
   "publishedBase": "6c2d605a0b5e9d0c4b359067f5e84ae0ac377c50",
   "sourceCommit": "See the source archive Git commit and its packaged provenance.",
   "integrationCommit": "741e23d19bf5b03052f116cd0b65e3a1be5d688f",
-  "sdkCommit": "379b5856ed4b0cb8b43590d89f027484659828bc",
-  "sdkArchiveSha256": "d38b90a0d34ad0451c6d3aa75938e801d9c2ef221251cd8df12077189b253c8c",
-  "sdkArchiveIntegrity": "sha512-XcEdrLKuCr/X1dblubafHkmoP48eOepdDyFGTIuwnHDQ03N3+F7r7B4nQ4aFRZUTPVSt16wJyE8zr4guyZrTfg==",
+  "sdkCommit": "868b2322cbac7b336c88ebeacebd34715befbe3a",
+  "sdkArchiveSha256": "dd0041b1048eaadbaf7e973f82ad3f8f4eafaae233c55bb6f3989ba55a0955a3",
+  "sdkArchiveIntegrity": "sha512-7Xjub/2uucTuW0xcUl807r7Me5kyrRblrWU44YN/vu4k++/8m9AjC19b2wMeJv3Dg+ee5142wndgqqhqCNWXTQ==",
   "sdkBundleSha256": "19d241eea69aa71156285e1d20ec72471f9a1785ed54d031db2383e88f0c92a0"
 }

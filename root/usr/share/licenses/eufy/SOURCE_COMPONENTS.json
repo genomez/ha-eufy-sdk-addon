@@ -2,28 +2,28 @@
   "version": "0.4.1-s1.experimental.21",
   "base": "ghcr.io/genomez/eufy-sdk-s1-amd64@sha256:3f28d98fefd9ddab0032921586f2b009e931c841e277a4ebd86a76471444f517",
   "sourceCommits": {
-    "eufy-sdk": "379b5856ed4b0cb8b43590d89f027484659828bc",
-    "ha-eufy-sdk-bridge": "a0ad49e1f33b5164eaede157812fa53ab7941e87",
+    "eufy-sdk": "868b2322cbac7b336c88ebeacebd34715befbe3a",
+    "ha-eufy-sdk-bridge": "7f4ba92726caf5a0e73be71d4961f5cb15e9fd1a",
     "ha-eufy-sdk": "741e23d19bf5b03052f116cd0b65e3a1be5d688f"
   },
   "sdkArtifact": {
     "schemaVersion": 1,
     "version": "0.2.1-s1.experimental.21",
-    "sdkCommit": "379b5856ed4b0cb8b43590d89f027484659828bc",
+    "sdkCommit": "868b2322cbac7b336c88ebeacebd34715befbe3a",
     "filename": "genomez-eufy-sdk-0.2.1-s1.experimental.21.tgz",
-    "bytes": 2230983,
-    "sha256": "d38b90a0d34ad0451c6d3aa75938e801d9c2ef221251cd8df12077189b253c8c",
-    "integrity": "sha512-XcEdrLKuCr/X1dblubafHkmoP48eOepdDyFGTIuwnHDQ03N3+F7r7B4nQ4aFRZUTPVSt16wJyE8zr4guyZrTfg==",
+    "bytes": 2230984,
+    "sha256": "dd0041b1048eaadbaf7e973f82ad3f8f4eafaae233c55bb6f3989ba55a0955a3",
+    "integrity": "sha512-7Xjub/2uucTuW0xcUl807r7Me5kyrRblrWU44YN/vu4k++/8m9AjC19b2wMeJv3Dg+ee5142wndgqqhqCNWXTQ==",
     "bundleSha256": "19d241eea69aa71156285e1d20ec72471f9a1785ed54d031db2383e88f0c92a0"
   },
   "correspondingSource": {
     "eufy-sdk-0.2.1-s1.experimental.21-source.tar.gz": {
-      "bytes": 1991513,
-      "sha256": "7effcc8f3e6c7d404a3a2d632663692f73cfe9b4513e714e52a773a2aa644ed0"
+      "bytes": 1991498,
+      "sha256": "d773583c19050d7537f4343a15acccad025332e6fdf6d39d5bcc758b92e77844"
     },
     "ha-eufy-sdk-bridge-0.3.1-s1.experimental.21-source.tar.gz": {
-      "bytes": 637196,
-      "sha256": "8f1024e301d5adb405ddd7892b980c49583a768ee561308d4aeba5f9a45d07c3"
+      "bytes": 637198,
+      "sha256": "7e76b93705653e80fa1be57ce8db767d0ff69c35eb26f9f28e9fbeeb72441738"
     }
   },
   "inheritedSources": {
