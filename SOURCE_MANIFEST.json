@@ -19,7 +19,7 @@
     },
     ".github/workflows/publish-s1-image.yml": {
       "bytes": 11499,
-      "sha256": "70813692ca6bc8a8408df864e8c25fac0c5ddb393d49380e8f2ce356fc4c9fbe"
+      "sha256": "6579271988d094ec7e576eaf66ab7bdd70fb0fc89171eda2934c7457a33fcd7e"
     },
     "BUILD_PROVENANCE.json": {
       "bytes": 676,
