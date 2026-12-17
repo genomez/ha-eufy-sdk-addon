@@ -1,3 +1,33 @@
+# S1 experimental.21 modifications
+
+Modified by genomez on 2026-12-17. Adds RTC renewal pause, background state preparation after automatic sign-in, and the optional shorter retry cap.
+
+Changed paths since experimental.20
+
+- `BUILD_PROVENANCE.json`
+- `MODIFICATIONS.md`
+- `PUBLICATION.json`
+- `README.md`
+- `RELEASE_NOTES.md`
+- `SOURCE_MANIFEST.json`
+- `package-lock.json`
+- `package.json`
+- `src/client/__tests__/device-registry.spec.ts`
+- `src/client/__tests__/poll.spec.ts`
+- `src/client/device-registry.ts`
+- `src/client/eufy-mega.ts`
+- `src/client/state-refresh-diagnostics.ts`
+- `src/client/types.ts`
+- `src/transport/rtc/__tests__/connection-diagnostics.spec.ts`
+- `src/transport/rtc/command-router.ts`
+- `src/transport/rtc/connection-diagnostics.ts`
+- `src/transport/rtc/index.ts`
+- `src/transport/rtc/session.ts`
+- `src/transport/rtc/signaling-traffic.ts`
+- `src/transport/rtc/signaling.ts`
+
+## Earlier modifications
+
 # S1 experimental.20 modifications
 
 Modified by genomez on 2026-12-11. Adds acknowledged dual-lens zoom, scopes pan and tilt to hardware evidence, and checks push-image ownership.

@@ -122,6 +122,8 @@ export function loadConfig(env = process.env) {
     recordingTimeZone: recordingTimeZone(env.TZ),
     rtcIcePolicy: env.BRIDGE_RTC_ICE_POLICY || undefined,
     rtcOfferWaitMs,
+    rtcRenewalBurstPause: env.EUFY_RTC_RENEWAL_BURST_PAUSE === "1",
+    rtcStateRefreshRetryMaxMs: env.EUFY_RTC_OUTAGE_RETRY_CAP === "1" ? 120_000 : undefined,
     rtcOfferWaitRejected: rawOfferWait != null && rtcOfferWaitMs === undefined,
     rtcSessionRefreshMs: env.BRIDGE_RTC_SESSION_REFRESH_MS ? Number(env.BRIDGE_RTC_SESSION_REFRESH_MS) : 270_000,
     rtcCommandKeepaliveMs: env.BRIDGE_RTC_COMMAND_KEEPALIVE_MS

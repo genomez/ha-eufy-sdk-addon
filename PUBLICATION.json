@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
-  "version": "0.4.1-s1.experimental.20",
-  "bridgeCommit": "6c2d605a0b5e9d0c4b359067f5e84ae0ac377c50",
-  "integrationCommit": "b90bc978043d6bdfee988715f37ca906eb069901",
-  "sdkCommit": "92806c20a468826dcd90657e36fa969b98654b19",
-  "sdkArchiveSha256": "f8253b08a827e849cd0c32283ae6e2adb24890f1935d84be9ccbfeb7d4c38923",
-  "sdkArchiveIntegrity": "sha512-C4iW49/a0ye+Oq4kUIG3wOUGRc7vCxjA5JUq+qihWcLvi7AmbfzrHBcjy9wvmM7zf1POSl/0XcHV5e9kkPWrbg==",
-  "sdkBundleSha256": "72835a485cdd69ad5dbc68e6c5edbbcdd5fee2eb8872d94e474f90c64bb83135",
+  "version": "0.4.1-s1.experimental.21",
+  "bridgeCommit": "3833d96c3d98de075ea7860adb6ab43df05f9f78",
+  "integrationCommit": "aefce9a1bfb56bb9fd2e0711a3c4a6f1ebf3c82d",
+  "sdkCommit": "379b5856ed4b0cb8b43590d89f027484659828bc",
+  "sdkArchiveSha256": "d38b90a0d34ad0451c6d3aa75938e801d9c2ef221251cd8df12077189b253c8c",
+  "sdkArchiveIntegrity": "sha512-XcEdrLKuCr/X1dblubafHkmoP48eOepdDyFGTIuwnHDQ03N3+F7r7B4nQ4aFRZUTPVSt16wJyE8zr4guyZrTfg==",
+  "sdkBundleSha256": "19d241eea69aa71156285e1d20ec72471f9a1785ed54d031db2383e88f0c92a0",
   "base": "ghcr.io/genomez/eufy-sdk-s1-amd64@sha256:3f28d98fefd9ddab0032921586f2b009e931c841e277a4ebd86a76471444f517"
 }

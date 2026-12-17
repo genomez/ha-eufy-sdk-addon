@@ -40,6 +40,8 @@ export function createDeviceView(ctx, { hostWaitMs = hostReplyWaitMs } = {}) {
   const recoveredSessionErrors = new WeakSet();
   const deviceListObservations = createDeviceListEvidence();
   let account = eufy.api?.auth?.userId;
+  let modelSdkEpoch;
+  let bootScope;
   let epoch = 0;
   let listing;
   let hostOperation;
@@ -90,12 +92,52 @@ export function createDeviceView(ctx, { hostWaitMs = hostReplyWaitMs } = {}) {
     ctx.recordings?.preempt();
   }
 
-  function checkAccount() {
+  function checkAccount(sdkEpoch = modelSdkEpoch) {
     const current = eufy.api?.auth?.userId;
-    if (current !== account) {
+    if (current !== account || sdkEpoch !== modelSdkEpoch) {
       account = current;
+      modelSdkEpoch = sdkEpoch;
       clearDeviceModels();
     }
+  }
+
+  function syncDeviceModelScope(booting = false) {
+    const sdkEpoch = eufy.getInventoryScope?.().epoch;
+    if (booting) {
+      modelSdkEpoch = sdkEpoch;
+      account = eufy.api?.auth?.userId;
+      bootScope = { account, sdkEpoch };
+      clearDeviceModels();
+    } else {
+      checkAccount(sdkEpoch);
+    }
+  }
+
+  /** Retain live models before an automatic re-login read, without projecting or publishing a host list. */
+  async function prepareAutomaticStateRefresh(signal) {
+    signal.throwIfAborted();
+    if (flags.stopping) throw new Error("Bridge service stopped");
+    if (!flags.ready) return;
+    const sdkEpoch = eufy.getInventoryScope?.().epoch;
+    if (bootScope?.sdkEpoch === sdkEpoch && eufy.api?.auth?.userId === bootScope?.account) return;
+    syncDeviceModelScope();
+    const entry = listDevices();
+    const assertCurrent = () => {
+      signal.throwIfAborted();
+      if (flags.stopping || entry.generation !== topologyGeneration()) throw new Error("Device preparation superseded");
+    };
+    const devices = await entry.promise;
+    assertCurrent();
+    const evidence = inventoryByRoster.get(devices);
+    if (evidence?.quality === "retained") throw new Error("Device inventory unavailable");
+    const complete = !evidence || evidence.quality === "complete";
+    const fresh = complete ? devices : devices.filter(({ sn }) => evidence.rows[sn]?.quality === "fresh");
+    const missing = fresh.filter(({ sn }) => !currentModel(sn, entry.generation));
+    const models = await Promise.allSettled(missing.map(({ sn }) => getDevice(sn, true)));
+    assertCurrent();
+    const failure = models.find((result) => result.status === "rejected");
+    if (failure) throw failure.reason;
+    if (fresh.some(({ sn }) => !currentModel(sn, entry.generation))) throw new Error("Device preparation superseded");
   }
 
   /** Retain the latest live model; overlapping reads share one SDK lookup, later reads still refresh. */
@@ -103,21 +145,28 @@ export function createDeviceView(ctx, { hostWaitMs = hostReplyWaitMs } = {}) {
     checkAccount();
     const sdkEpoch = eufy.getInventoryScope?.().epoch;
     const prior = resolving.get(sn);
-    if (prior) {
-      if (prior.epoch === epoch && prior.sdkEpoch === sdkEpoch && !prior.removed && (reuseModel || !prior.reuseModel))
-        return prior.promise;
+    if (prior?.epoch === epoch && prior.sdkEpoch === sdkEpoch) {
+      if (!prior.removed && (reuseModel || !prior.reuseModel)) return prior.promise;
       await prior.promise.catch(() => {});
       return getDevice(sn, reuseModel);
     }
     const entry = { epoch, sdkEpoch, started: performance.now(), removed: false, reuseModel };
+    const assertCurrent = () => {
+      checkAccount();
+      if (entry.epoch !== epoch || entry.sdkEpoch !== eufy.getInventoryScope?.().epoch || entry.removed)
+        throw new Error("Device lookup superseded");
+    };
     entry.promise = Promise.resolve()
-      .then(() => (reuseModel ? eufy.getDevice(sn, { reuseModel: true }) : eufy.getDevice(sn)))
+      .then(() => {
+        assertCurrent();
+        return reuseModel ? eufy.getDevice(sn, { reuseModel: true }) : eufy.getDevice(sn);
+      })
       .then((dev) => {
-        checkAccount();
-        if (entry.epoch !== epoch || entry.sdkEpoch !== eufy.getInventoryScope?.().epoch || entry.removed)
-          throw new Error("Device lookup superseded");
-        retained.set(sn, dev);
-        retainedSdkEpochs.set(dev, entry.sdkEpoch);
+        assertCurrent();
+        if (!flags.stopping) {
+          retained.set(sn, dev);
+          retainedSdkEpochs.set(dev, entry.sdkEpoch);
+        }
         return dev;
       })
       .finally(() => {
@@ -928,6 +977,8 @@ export function createDeviceView(ctx, { hostWaitMs = hostReplyWaitMs } = {}) {
       return retained.get(sn)?.stationSn;
     },
     clearDeviceModels,
+    syncDeviceModelScope,
+    prepareAutomaticStateRefresh,
     describeDevice,
     propertyState,
     propertyEvent,

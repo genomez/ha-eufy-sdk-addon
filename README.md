@@ -1,16 +1,16 @@
-# S1 experimental.20 — Eufy HomeBase S1 for Home Assistant
+# S1 experimental.21 — Eufy HomeBase S1 for Home Assistant
 
-Pair add-on `0.4.1-s1.experimental.20`, integration `0.3.1-s1.experimental.20`, bridge `0.3.1-s1.experimental.20`, and SDK `0.2.1-s1.experimental.20`.
+Pair add-on `0.4.1-s1.experimental.21`, integration `0.3.1-s1.experimental.21`, bridge `0.3.1-s1.experimental.21`, and SDK `0.2.1-s1.experimental.21`.
 
-[Runtime release](https://github.com/genomez/ha-eufy-sdk-addon/releases/tag/s1-runtime-0.4.1.experimental.20) · [Integration release](https://github.com/genomez/ha-eufy-sdk/releases/tag/0.3.1-s1.experimental.20)
+[Runtime release](https://github.com/genomez/ha-eufy-sdk-addon/releases/tag/s1-runtime-0.4.1.experimental.21) · [Integration release](https://github.com/genomez/ha-eufy-sdk/releases/tag/0.3.1-s1.experimental.21)
 
 This experimental add-on packages the matching bridge and SDK for Home Assistant on amd64.
 
 ### Install or upgrade
 
 1. Back up the existing integration and add-on. Keep one bridge using the account.
-2. Add `https://github.com/genomez/ha-eufy-sdk-addon#s1-experimental` in the Add-on Store repository settings. Install or update **Eufy SDK S1 experimental** to `0.4.1-s1.experimental.20`. Use the [add-on configuration guide](eufy_sdk_s1/DOCS.md) for connection settings.
-3. Follow the [integration installation guide](https://github.com/genomez/ha-eufy-sdk/blob/0.3.1-s1.experimental.20/INSTALL.md) to select `0.3.1-s1.experimental.20` in HACS or verify the manual ZIP and install it.
+2. Add `https://github.com/genomez/ha-eufy-sdk-addon#s1-experimental` in the Add-on Store repository settings. Install or update **Eufy SDK S1 experimental** to `0.4.1-s1.experimental.21`. Use the [add-on configuration guide](eufy_sdk_s1/DOCS.md) for connection settings.
+3. Follow the [integration installation guide](https://github.com/genomez/ha-eufy-sdk/blob/0.3.1-s1.experimental.21/INSTALL.md) to select `0.3.1-s1.experimental.21` in HACS or verify the manual ZIP and install it.
 
 See the [release notes](RELEASE_NOTES.md) for known limits.
 

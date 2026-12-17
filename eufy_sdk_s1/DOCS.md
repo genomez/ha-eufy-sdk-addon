@@ -1,14 +1,21 @@
-# S1 experimental.20 add-on configuration
+# S1 experimental.21 add-on configuration
 
 Packages the paired SDK and bridge with the corresponding source and retained dependency notices. See the [release notes](../RELEASE_NOTES.md).
 
-Pair add-on `0.4.1-s1.experimental.20`, integration `0.3.1-s1.experimental.20`, bridge `0.3.1-s1.experimental.20`, and SDK `0.2.1-s1.experimental.20`.
+Pair add-on `0.4.1-s1.experimental.21`, integration `0.3.1-s1.experimental.21`, bridge `0.3.1-s1.experimental.21`, and SDK `0.2.1-s1.experimental.21`.
 
-[Runtime release](https://github.com/genomez/ha-eufy-sdk-addon/releases/tag/s1-runtime-0.4.1.experimental.20) · [Integration release](https://github.com/genomez/ha-eufy-sdk/releases/tag/0.3.1-s1.experimental.20)
+[Runtime release](https://github.com/genomez/ha-eufy-sdk-addon/releases/tag/s1-runtime-0.4.1.experimental.21) · [Integration release](https://github.com/genomez/ha-eufy-sdk/releases/tag/0.3.1-s1.experimental.21)
 
 Use the hostname shown by Supervisor for this add-on and port `3000` for the bridge connection. The internal RTSP port is `8554`. Local installations can leave both optional host ports disabled. Enter account settings in the add-on's private configuration.
 
 Back up the existing integration and add-on, including configuration. Keep one bridge using the account and stop the previous bridge before starting its replacement. Reconfigure the existing integration entry if the bridge hostname changes. Keep the previous paired versions and backups for rollback. Opt into live view with `webrtc_relay: true` and restart the add-on after changing its options.
+
+## RTC recovery options
+
+- `rtc_renewal_burst_pause: true` briefly defers routine RTC renewal during a burst of grant-only commands when the connection has recent owner proof and sufficient lease time.
+- `rtc_outage_retry_cap: false` keeps the 300-second cap between outage recovery attempts. Set it to `true` to use a 120-second cap.
+
+Restart the add-on after changing either option.
 
 ## Upgrade
 

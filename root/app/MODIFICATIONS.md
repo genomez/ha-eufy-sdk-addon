@@ -1,3 +1,33 @@
+# S1 experimental.21 modifications
+
+Modified by genomez on 2026-12-17. Keeps device models available during outage recovery and exposes RTC renewal, signaling and retry cap diagnostics.
+
+Changed paths since experimental.20
+
+- `.env.example`
+- `.gitattributes`
+- `BUILD_PROVENANCE.json`
+- `MODIFICATIONS.md`
+- `PUBLICATION.json`
+- `README.md`
+- `RELEASE_NOTES.md`
+- `SOURCE_MANIFEST.json`
+- `package-lock.json`
+- `package.json`
+- `src/auth.mjs`
+- `src/client.mjs`
+- `src/config.mjs`
+- `src/device-view.mjs`
+- `src/diagnostics.mjs`
+- `src/rtc-connection-evidence.mjs`
+- `src/service.mjs`
+- `test/config.test.mjs`
+- `test/relogin-model-rebind.test.mjs`
+- `test/rtc-connection-evidence.test.mjs`
+- `test/watchdog-evidence.test.mjs`
+
+## Earlier modifications
+
 # S1 experimental.20 modifications
 
 Modified by genomez on 2026-12-11. Exposes acknowledged Lens zoom, reports push-image ownership checks, and classifies irregular settings files before checking link count.

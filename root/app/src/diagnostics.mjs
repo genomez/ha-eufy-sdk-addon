@@ -13,6 +13,7 @@ import {
   connectFailureCategory,
   connectLastStage,
   rtcConnectionEvidence,
+  rtcRenewalPauseEvidence,
   rtcOwnerSessionEndEvidence,
   signalingBoundaryEvidence,
   offerTimeoutEvidence,
@@ -1064,6 +1065,7 @@ export function createDiagnostics(ctx, now = Date.now) {
         for (const key of ["active", "inFlight", "scheduledPaused"]) stateRefresh[key] = raw[key] === true;
         for (const key of [
           "intervalMs",
+          "retryMaxMs",
           "targetStations",
           "attempts",
           "successes",
@@ -1103,6 +1105,8 @@ export function createDiagnostics(ctx, now = Date.now) {
       if (rtcRenewals) {
         rtcRenewals.lastAttempt = renewalEvidence(renewal.lastAttempt);
         rtcRenewals.lastFailure = renewalEvidence(renewal.lastFailure);
+        const burstPauses = rtcRenewalPauseEvidence(renewal);
+        if (burstPauses !== undefined) rtcRenewals.burstPauses = burstPauses;
         rtcRenewals.evicted = number(renewal.evicted);
         rtcRenewals.recent = Array.isArray(renewal.recent)
           ? renewal.recent.slice(-32).map(renewalEvidence).filter(Boolean)

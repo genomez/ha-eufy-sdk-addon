@@ -1,4 +1,10 @@
 configuration:
+  rtc_renewal_burst_pause:
+    name: Pause RTC renewal during command bursts
+    description: Briefly defers routine renewal while eligible grant-only commands are active. Enabled by default.
+  rtc_outage_retry_cap:
+    name: Shorter RTC outage retry cap
+    description: Caps the wait between outage recovery attempts at 120 seconds instead of 300 seconds. Disabled by default.
   extra_playback_models:
     name: Extra playback camera models
     description: >-

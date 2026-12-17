@@ -275,6 +275,61 @@ export function signalingBoundaryEvidence(raw) {
   }
 }
 
+const trafficCount = (v) => count(v) && v <= 65_535;
+const trafficTime = bounded(0, 2_147_483_647);
+const sparse = (raw, schema) => fields(raw, schema, Object.keys(schema));
+const trafficCounts = Object.fromEntries([
+  "wire", "envelope", "inner", "invalidFrame", "invalidEnvelope", "invalidInner", "invalidPayload",
+  "unknownMessage", "unknownCall", "busyCall", "info", "infoOffer", "infoCandidate", "infoEndOfCandidates", "infoOther",
+  "invalidCandidate", "ignoredOffer", "lateSocket", "lateDecode", "lateSession", "signMismatch",
+  "channelMismatch", "transportClose", "abort", "hangupQueued", "hangupAccepted",
+].map((key) => [key, trafficCount]));
+
+function signalingTraffic(raw) {
+  try {
+    const result = fields(raw, { counts: any, postGrant: any, callToGrantMs: trafficTime, timing: any, matches: any });
+    result.counts = sparse(result.counts, trafficCounts);
+    result.postGrant = sparse(result.postGrant, trafficCounts);
+    for (const [key, value] of Object.entries(result.postGrant))
+      if (value > (result.counts[key] ?? 0)) return null;
+    const timingPoint = (row) => fields(row, { callMs: trafficTime, grantMs: trafficTime });
+    const timing = sparse(result.timing, {
+      firstInbound: any, lastInbound: any, firstAfterCall: any, firstAfterGrant: any,
+      firstOffer: any, close: any, abort: any,
+    });
+    result.timing = Object.fromEntries(Object.entries(timing).map(([key, value]) => [key, timingPoint(value)]));
+    const bool = oneOf(true, false);
+    result.matches = sparse(result.matches, { socket: bool, sign: bool, channel: bool });
+    return result;
+  } catch {
+    return null;
+  }
+}
+
+/** Absent on disabled and older SDKs. Rejects an invalid optional section independently. */
+export function rtcRenewalPauseEvidence(raw) {
+  try {
+    const descriptor = Object.getOwnPropertyDescriptor(raw, "burstPauses");
+    if (!descriptor) return undefined;
+    if (!("value" in descriptor)) return null;
+    return rows(descriptor.value, 16, (row) => {
+      const entry = fields(row, {
+        pausedAt: time,
+        skippedStarts: oneOf(0, 1, 2),
+        resumedAt: time,
+        outcome: oneOf(
+          "paused", "resumed", "success", "failed", "cancelled", "owner_ended", "interrupted", "fresh_read_late", "cutoff",
+        ),
+      });
+      const resumed = ["resumed", "success", "failed", "cancelled"].includes(entry.outcome);
+      if (resumed ? entry.skippedStarts !== 2 : entry.resumedAt !== null) throw new Error("invalid evidence");
+      return entry;
+    });
+  } catch {
+    return null;
+  }
+}
+
 function connection(raw, failed = false) {
   const result = fields(
     raw,
@@ -303,15 +358,17 @@ function connection(raw, failed = false) {
       connectFailureCategory: (value) => value === null || isConnectFailure(value),
       connectLastStage: (value) => value === null || isConnectStage(value),
       signalingBoundary: any,
+      signalingTraffic: any,
       ...(failed
         ? { failureSequence: positive, renewal: any, renewalLink: oneOf("linked", "unlinked", "not_renewal") }
         : {}),
     },
-    failed ? [] : ["connectFailureCategory", "connectLastStage", "signalingBoundary"],
+    failed ? ["signalingTraffic"] : ["connectFailureCategory", "connectLastStage", "signalingBoundary", "signalingTraffic"],
   );
   result.stages = stages(result.stages, failed ? 64 : 32);
   if (Object.hasOwn(result, "signalingBoundary"))
     result.signalingBoundary = projectSignalingBoundary(result.signalingBoundary);
+  if (Object.hasOwn(result, "signalingTraffic")) result.signalingTraffic = signalingTraffic(result.signalingTraffic);
   return result;
 }
 
@@ -410,6 +467,52 @@ function liveTimingEvidence(raw) {
   return result;
 }
 
+const TRAFFIC_CAP_BYTES = 30_720;
+
+/**
+ * Cap serialized properties, reserving invalid markers before budgeting valid blocks.
+ * A rejected failed history can hide up to its ring cap of the SDK's original rows.
+ */
+function applyTrafficBudget(result) {
+  const groups = [result.failed?.recent ?? [], result.active, result.terminal];
+  const supplied = groups.flatMap((rows) => rows.toReversed()).filter((row) => Object.hasOwn(row, "signalingTraffic"));
+  const invalidRows = supplied.filter((row) => row.signalingTraffic === null).length;
+  const invalidBytes = invalidRows * (Buffer.byteLength(JSON.stringify({ signalingTraffic: null }), "utf8") - 1);
+  const budget = { capBytes: TRAFFIC_CAP_BYTES, retainedBytes: invalidBytes, omittedRows: 0 };
+  let inputBytes = invalidBytes;
+  for (const row of supplied) {
+    if (row.signalingTraffic === null) continue;
+    const bytes = Buffer.byteLength(JSON.stringify({ signalingTraffic: row.signalingTraffic }), "utf8") - 1;
+    inputBytes += bytes;
+    if (budget.retainedBytes + bytes <= budget.capBytes) {
+      budget.retainedBytes += bytes;
+    } else {
+      delete row.signalingTraffic;
+      budget.omittedRows++;
+    }
+  }
+  if (invalidRows) budget.invalidRows = invalidRows;
+  if (Object.hasOwn(result, "signalingTrafficBudget")) {
+    try {
+      const input = fields(result.signalingTrafficBudget, {
+        capBytes: oneOf(TRAFFIC_CAP_BYTES),
+        retainedBytes: (value) => count(value) && value <= TRAFFIC_CAP_BYTES,
+        omittedRows: count,
+        invalidRows: (value) => value === invalidRows,
+        sdkReceiptUnverified: oneOf(true),
+      }, ["invalidRows", "sdkReceiptUnverified"]);
+      const failedRows = result.failed === null ? 32 : groups[0].length;
+      if (input.omittedRows + supplied.length <= failedRows + result.active.length + result.terminal.length) {
+        budget.omittedRows += input.omittedRows;
+        if (input.sdkReceiptUnverified || invalidRows || result.failed === null || input.retainedBytes !== inputBytes)
+          budget.sdkReceiptUnverified = true;
+      }
+    } catch {}
+    delete result.signalingTrafficBudget;
+  }
+  if (budget.retainedBytes || budget.omittedRows || budget.sdkReceiptUnverified) result.signalingTrafficBudget = budget;
+}
+
 export function rtcConnectionEvidence(raw) {
   try {
     const result = fields(raw, {
@@ -426,7 +529,8 @@ export function rtcConnectionEvidence(raw) {
       terminal: any,
       failed: any,
       liveTiming: any,
-    }, ["failed", "liveTiming"]);
+      signalingTrafficBudget: any,
+    }, ["failed", "liveTiming", "signalingTrafficBudget"]);
     result.active = rows(result.active, 64, connection);
     result.terminal = rows(result.terminal, 32, connection);
     if (result.activeCount < result.active.length) return null;
@@ -444,6 +548,7 @@ export function rtcConnectionEvidence(raw) {
         result.liveTiming = null;
       }
     }
+    applyTrafficBudget(result);
     return result;
   } catch {
     return null;

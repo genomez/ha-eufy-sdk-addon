@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "version": "0.2.1-s1.experimental.20",
-  "publishedBase": "77112d8ae5ef5e25aacf1819f78a01ada7645ab0",
+  "version": "0.2.1-s1.experimental.21",
+  "publishedBase": "92806c20a468826dcd90657e36fa969b98654b19",
   "files": {
     ".editorconfig": {
       "bytes": 487,
@@ -37,7 +37,7 @@
     },
     "BUILD_PROVENANCE.json": {
       "bytes": 125,
-      "sha256": "f91babfe58d9af90eabf9e496b859e79852869201fef67340ece9c9def2190df"
+      "sha256": "6a724aa7b89345ca65814693b5016892ed08f83e31065c40ec1ee78049146157"
     },
     "CONTRIBUTING.md": {
       "bytes": 9910,
@@ -56,20 +56,20 @@
       "sha256": "b208eae7041fb7818ebd636d0778b49e242543be9a980ac9dcbaf98449660a2b"
     },
     "MODIFICATIONS.md": {
-      "bytes": 87275,
-      "sha256": "2b4d757c5e733a25be8c944e6c309daa753ef898da787c33321640299bbcab34"
+      "bytes": 88202,
+      "sha256": "58e48588e47aa360e4417c3e62bdbe7224d8a8d2ea73a9cfee9fd41e4a5c8964"
     },
     "PUBLICATION.json": {
       "bytes": 213,
-      "sha256": "ed26500efca26ba10fb4c43487f15d3e85a692d12763a483c6e98d857c7b23fe"
+      "sha256": "995fab5888b148996f9bb2fbf083c1b08241b732b64f26e631f4e3d39fd9f429"
     },
     "README.md": {
       "bytes": 24348,
-      "sha256": "a10b52c0319019ab6e8f8b8cc92c94d13222c0ec6c511b40e933bb5f2deb5311"
+      "sha256": "18e07309b58d9487e62ea4ea12b46c541aa9993cc4ca107239617ccce5643fe1"
     },
     "RELEASE_NOTES.md": {
-      "bytes": 2517,
-      "sha256": "fb3345ca0e733541f20774b07d52f1982f432c78f0718486db9f3c42965662b4"
+      "bytes": 1999,
+      "sha256": "eaaac223cde5fa4b6ad96c7591c480d5d43a0ee069b14d2ff06da064b6880db9"
     },
     "docs/T9000_RTC_SETTINGS.md": {
       "bytes": 20032,
@@ -213,11 +213,11 @@
     },
     "package-lock.json": {
       "bytes": 88834,
-      "sha256": "101666f1ba619b9e8bcfdd278e469bc95497e66e1cc8ab43b533b781abd05a80"
+      "sha256": "f89f30e5e3de7bcc451df8bb59e55b5b0b970e16b33eaf88afdc77e7d4382d53"
     },
     "package.json": {
       "bytes": 2994,
-      "sha256": "1ef6394fb49da8ded9b74ecc57cfd32ed5ee928d3cf0a8490013c715f81e871d"
+      "sha256": "ac9fc2139a9ab23a32edd9663fe9db7287d24773e9f357422c60ec533eff3b6f"
     },
     "scripts/bundle.mjs": {
       "bytes": 2577,
@@ -380,8 +380,8 @@
       "sha256": "7d6b68406998842a2a48e59285baac83c8ab9d372c65abef7a922639a0c02f54"
     },
     "src/client/__tests__/device-registry.spec.ts": {
-      "bytes": 29107,
-      "sha256": "209f01e1ea4b7a73767ce2fca579739f63f402fe5ac15e65abc70f24344cc38a"
+      "bytes": 31576,
+      "sha256": "903b7a3eb838b0e4bf1896c9a2dddbb465274abd310e70809674f7965e438f90"
     },
     "src/client/__tests__/device-state.spec.ts": {
       "bytes": 6244,
@@ -456,8 +456,8 @@
       "sha256": "eed3de6c43e829b787fd211aa425c9148f99eaff1eb16438f84f34398f9258e3"
     },
     "src/client/__tests__/poll.spec.ts": {
-      "bytes": 102335,
-      "sha256": "d9cdffaf793e42f1cd347ba32461041132cce854cc0a43e784e46b2bf1f84c07"
+      "bytes": 107525,
+      "sha256": "0f1efec8f3486414afc2676b3be82293c5cb276db918cc8ba17549aaee33d4ba"
     },
     "src/client/__tests__/prewarm.spec.ts": {
       "bytes": 9725,
@@ -620,12 +620,12 @@
       "sha256": "270e6bfb219397e26ef8fb6523feb5e1639d72133a6b42da55ce500ca7701c52"
     },
     "src/client/device-registry.ts": {
-      "bytes": 47755,
-      "sha256": "da504493321738d93a74f32e66aff428faee4740e4cc237dc8a329a3311e6577"
+      "bytes": 49192,
+      "sha256": "f3a398bc239e781791a3be1280b666b10222a85dfb5501f76e888af2c8c2b905"
     },
     "src/client/eufy-mega.ts": {
-      "bytes": 267113,
-      "sha256": "1d92387fbddc9287d6ca9649525596eb41fa863187530721f5e529060c337d13"
+      "bytes": 272247,
+      "sha256": "8de22028031f717a9e35b6daa0c838474407ec2c1145b951ff6a45b860c502a9"
     },
     "src/client/event-routing-diagnostics.ts": {
       "bytes": 4448,
@@ -676,12 +676,12 @@
       "sha256": "9e36252b670689274bae83df6fe6cc194d36fddd84dccdfc6d33c33f25f76291"
     },
     "src/client/state-refresh-diagnostics.ts": {
-      "bytes": 3804,
-      "sha256": "1ac43dfbdca699d9a57dd8709d7fe6ff82dff40d94c2b371694f17635113dd82"
+      "bytes": 3908,
+      "sha256": "c1ed5124b777197cb18a111d4a00fecbbf3c342d8c09048568230143a3a75e28"
     },
     "src/client/types.ts": {
-      "bytes": 26547,
-      "sha256": "30d16d959a083a81df8611a10e160d8ecb621366c2e68ddb83a032c561faec3f"
+      "bytes": 27311,
+      "sha256": "44d0afa34641cea25751122a0f0828e022268a8785b72f8c3ed89475d9ec4c23"
     },
     "src/client/view-mode.ts": {
       "bytes": 6288,
@@ -2160,8 +2160,8 @@
       "sha256": "4a879ff30d6a8314ecac9a2933178a50d1436bfc83589e5297539f481f10c3e0"
     },
     "src/transport/rtc/__tests__/connection-diagnostics.spec.ts": {
-      "bytes": 76239,
-      "sha256": "53e1e0c9126e8e96a3001d205ea73c3d01120c4382fbdc343e53ebf69655d863"
+      "bytes": 104486,
+      "sha256": "bc53ef8df30d336f056ed5a135153800bafee1895df01c76e7c2dc23a014aa80"
     },
     "src/transport/rtc/__tests__/control-command.spec.ts": {
       "bytes": 5987,
@@ -2388,8 +2388,8 @@
       "sha256": "54be72e80b53baffb8ff7e01519e10dc7e4950d1774ea99d49fe02a87159cd18"
     },
     "src/transport/rtc/command-router.ts": {
-      "bytes": 199680,
-      "sha256": "2b0eaf6a63be024f86a215d65b5fd69c233a0fc0fdfaeef170ef15ddb58ea103"
+      "bytes": 205730,
+      "sha256": "7c0781c15764a4aa621c4eb9cb4f5ee7b24ee29fa1eba8636fc5904a2acfb1cb"
     },
     "src/transport/rtc/command-transport-evidence.ts": {
       "bytes": 4845,
@@ -2404,8 +2404,8 @@
       "sha256": "25704f112a06d54c079cf9865a7c00bf87bfac31b1d34e0e112bae7f8f50d8c3"
     },
     "src/transport/rtc/connection-diagnostics.ts": {
-      "bytes": 17626,
-      "sha256": "28c92100c26359df9dd22a8ff6f6d84be81047c72e5f5f4fa07dbfa51c8bc416"
+      "bytes": 19702,
+      "sha256": "2cb4b4bd0e8025452a0aaf7cb8eb15d2487268e736f7f7c0fb447dafa7bff665"
     },
     "src/transport/rtc/control-command.ts": {
       "bytes": 6366,
@@ -2444,8 +2444,8 @@
       "sha256": "c5dcf35c07dab214aa98927046e97fd0399cc9171c5e48981b4eac06bdc18a33"
     },
     "src/transport/rtc/index.ts": {
-      "bytes": 1960,
-      "sha256": "74353add04b1f03d0f6ef7e6b78cb2ee8c64b168f74e703b73d4c12296c1d658"
+      "bytes": 2065,
+      "sha256": "afbf7dd42619ac891c7369059fc9462aa7a4982c832f9d0e8c2f90485dd8c8b1"
     },
     "src/transport/rtc/live-hevc-poc.ts": {
       "bytes": 3403,
@@ -2520,16 +2520,20 @@
       "sha256": "7eda3dbfa62b0dbcc5c90b92e20c2f8e776935d685c451378f2b50bb39148543"
     },
     "src/transport/rtc/session.ts": {
-      "bytes": 24471,
-      "sha256": "cd86d5f6db7152b07267e4bd563ed08f044db0e0779e62edd710be5b22d62c53"
+      "bytes": 26527,
+      "sha256": "b82fd176cfd3d26284f20d4f43bf4135dc4bf2924af8374852dee09a28919560"
     },
     "src/transport/rtc/signaling-boundary-diagnostics.ts": {
       "bytes": 10400,
       "sha256": "758871bbe01526648605e0863a37fdb3b9640bfdee7dede2281f9d5c4833530b"
     },
+    "src/transport/rtc/signaling-traffic.ts": {
+      "bytes": 4762,
+      "sha256": "50f5d5ff8bbddefd81988059650ee8d6b09789fee48a19cf317529bf61a0513e"
+    },
     "src/transport/rtc/signaling.ts": {
-      "bytes": 21670,
-      "sha256": "cff4f4da929d0e6886a1f1128ea351d30b9988cd82e7e98542ddf63637a41555"
+      "bytes": 22584,
+      "sha256": "36b46ebaffb98a24f63a5ddee300f82f657a4fd158a5eaa0cf0b7adcd167e19c"
     },
     "src/transport/rtc/snapshot.ts": {
       "bytes": 3776,
@@ -2632,5 +2636,5 @@
       "sha256": "dde2b5092ba3ff70c627925994bdc370cba7a45b0a7663b81e405d6cd0e746f6"
     }
   },
-  "sdkCommit": "92806c20a468826dcd90657e36fa969b98654b19"
+  "sdkCommit": "379b5856ed4b0cb8b43590d89f027484659828bc"
 }

@@ -1,3 +1,106 @@
+# S1 experimental.21 modifications
+
+Modified by genomez on 2026-12-17. Packages the paired SDK and bridge and exposes the renewal pause and outage retry cap options.
+
+Changed paths since experimental.20
+
+- `.github/workflows/publish-s1-image.yml`
+- `BUILD_PROVENANCE.json`
+- `DOCS.md`
+- `MIGRATION.md`
+- `MODIFICATIONS.md`
+- `PUBLICATION.json`
+- `README.md`
+- `RELEASE_CHECKLIST.md`
+- `RELEASE_NOTES.md`
+- `SOURCE_MANIFEST.json`
+- `eufy_sdk_s1/CHANGELOG.md`
+- `eufy_sdk_s1/DOCS.md`
+- `eufy_sdk_s1/config.yaml`
+- `eufy_sdk_s1/translations/en.yaml`
+- `packaging/experimental21-overlay.Dockerfile`
+- `packaging/source-records/bridge/BUILD_PROVENANCE.json`
+- `packaging/source-records/bridge/MODIFICATIONS.md`
+- `packaging/source-records/bridge/PUBLICATION.json`
+- `packaging/source-records/bridge/README.md`
+- `packaging/source-records/bridge/RELEASE_NOTES.md`
+- `packaging/source-records/bridge/SOURCE_MANIFEST.json`
+- `packaging/source-records/bridge/package-lock.json`
+- `packaging/source-records/bridge/package.json`
+- `packaging/source-records/sdk/BUILD_PROVENANCE.json`
+- `packaging/source-records/sdk/MODIFICATIONS.md`
+- `packaging/source-records/sdk/PUBLICATION.json`
+- `packaging/source-records/sdk/README.md`
+- `packaging/source-records/sdk/RELEASE_NOTES.md`
+- `packaging/source-records/sdk/SOURCE_MANIFEST.json`
+- `packaging/source-records/sdk/package-lock.json`
+- `packaging/source-records/sdk/package.json`
+- `root/app/BUILD_PROVENANCE.json`
+- `root/app/MODIFICATIONS.md`
+- `root/app/PUBLICATION.json`
+- `root/app/README.md`
+- `root/app/RELEASE_NOTES.md`
+- `root/app/SOURCE_MANIFEST.json`
+- `root/app/node_modules/@mega-yfue/eufy-sdk/BUILD_PROVENANCE.json`
+- `root/app/node_modules/@mega-yfue/eufy-sdk/MODIFICATIONS.md`
+- `root/app/node_modules/@mega-yfue/eufy-sdk/PUBLICATION.json`
+- `root/app/node_modules/@mega-yfue/eufy-sdk/README.md`
+- `root/app/node_modules/@mega-yfue/eufy-sdk/RELEASE_NOTES.md`
+- `root/app/node_modules/@mega-yfue/eufy-sdk/SOURCE_MANIFEST.json`
+- `root/app/node_modules/@mega-yfue/eufy-sdk/dist/client/device-registry.d.ts`
+- `root/app/node_modules/@mega-yfue/eufy-sdk/dist/client/eufy-mega.d.ts`
+- `root/app/node_modules/@mega-yfue/eufy-sdk/dist/client/state-refresh-diagnostics.d.ts`
+- `root/app/node_modules/@mega-yfue/eufy-sdk/dist/client/types.d.ts`
+- `root/app/node_modules/@mega-yfue/eufy-sdk/dist/index.js`
+- `root/app/node_modules/@mega-yfue/eufy-sdk/dist/index.js.map`
+- `root/app/node_modules/@mega-yfue/eufy-sdk/dist/transport/rtc/command-router.d.ts`
+- `root/app/node_modules/@mega-yfue/eufy-sdk/dist/transport/rtc/connection-diagnostics.d.ts`
+- `root/app/node_modules/@mega-yfue/eufy-sdk/dist/transport/rtc/index.d.ts`
+- `root/app/node_modules/@mega-yfue/eufy-sdk/dist/transport/rtc/session.d.ts`
+- `root/app/node_modules/@mega-yfue/eufy-sdk/dist/transport/rtc/signaling-traffic.d.ts`
+- `root/app/node_modules/@mega-yfue/eufy-sdk/dist/transport/rtc/signaling.d.ts`
+- `root/app/node_modules/@mega-yfue/eufy-sdk/package-lock.json`
+- `root/app/node_modules/@mega-yfue/eufy-sdk/package.json`
+- `root/app/package-lock.json`
+- `root/app/package.json`
+- `root/app/src/auth.mjs`
+- `root/app/src/client.mjs`
+- `root/app/src/config.mjs`
+- `root/app/src/device-view.mjs`
+- `root/app/src/diagnostics.mjs`
+- `root/app/src/rtc-connection-evidence.mjs`
+- `root/app/src/service.mjs`
+- `root/recipe/experimental21/Dockerfile`
+- `root/recipe/experimental21/wrapper/DOCS.md`
+- `root/recipe/experimental21/wrapper/eufy_sdk_s1/DOCS.md`
+- `root/recipe/experimental21/wrapper/eufy_sdk_s1/config.yaml.recorded`
+- `root/recipe/experimental21/wrapper/eufy_sdk_s1/translations/en.yaml`
+- `root/recipe/experimental21/wrapper/run.sh`
+- `root/run.sh`
+- `root/usr/share/licenses/eufy/SOURCE_ACCESS.md`
+- `root/usr/share/licenses/eufy/SOURCE_COMPONENTS.json`
+- `root/usr/share/licenses/eufy/bridge/BUILD_PROVENANCE.json`
+- `root/usr/share/licenses/eufy/bridge/MODIFICATIONS.md`
+- `root/usr/share/licenses/eufy/bridge/PUBLICATION.json`
+- `root/usr/share/licenses/eufy/bridge/README.md`
+- `root/usr/share/licenses/eufy/bridge/RELEASE_NOTES.md`
+- `root/usr/share/licenses/eufy/bridge/SOURCE_MANIFEST.json`
+- `root/usr/share/licenses/eufy/bridge/package-lock.json`
+- `root/usr/share/licenses/eufy/bridge/package.json`
+- `root/usr/share/licenses/eufy/eufy-sdk-0.2.1-s1.experimental.21-source.tar.gz`
+- `root/usr/share/licenses/eufy/ha-eufy-sdk-bridge-0.3.1-s1.experimental.21-source.tar.gz`
+- `root/usr/share/licenses/eufy/sdk/BUILD_PROVENANCE.json`
+- `root/usr/share/licenses/eufy/sdk/MODIFICATIONS.md`
+- `root/usr/share/licenses/eufy/sdk/PUBLICATION.json`
+- `root/usr/share/licenses/eufy/sdk/README.md`
+- `root/usr/share/licenses/eufy/sdk/RELEASE_NOTES.md`
+- `root/usr/share/licenses/eufy/sdk/SOURCE_MANIFEST.json`
+- `root/usr/share/licenses/eufy/sdk/package-lock.json`
+- `root/usr/share/licenses/eufy/sdk/package.json`
+- `run.sh`
+
+## Earlier modifications
+
 # S1 experimental.20 modifications
 
 Modified by genomez on 2026-12-11. Packages the paired SDK and bridge with corresponding source and release records.

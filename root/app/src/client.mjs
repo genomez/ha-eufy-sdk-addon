@@ -32,8 +32,10 @@ export function createEufy({ cfg }, options = {}) {
       // RTC command budget after SDK preparation, covering queue, acquisition and exchange waiting.
       commandTimeoutMs: 14000,
       stateRefreshMs: cfg.rtcStateRefreshMs,
+      stateRefreshRetryMaxMs: cfg.rtcStateRefreshRetryMaxMs,
       sessionRefreshMs: cfg.rtcSessionRefreshMs,
       offerWaitMs: cfg.rtcOfferWaitMs,
+      renewalBurstPause: cfg.rtcRenewalBurstPause,
       recordingTimeZone: cfg.recordingTimeZone ?? recordingTimeZone(process.env.TZ),
       commandKeepaliveMs: cfg.rtcCommandKeepaliveMs,
       ...options.rtc,

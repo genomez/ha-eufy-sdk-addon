@@ -1,12 +1,14 @@
-# S1 experimental.20
+# S1 experimental.21
 
-Pair: add-on **0.4.1-s1.experimental.20**, integration/bridge **0.3.1-s1.experimental.20**, SDK **0.2.1-s1.experimental.20**.
+Pair: add-on **0.4.1-s1.experimental.21**, integration/bridge **0.3.1-s1.experimental.21**, SDK **0.2.1-s1.experimental.21**.
 
 See [RELEASE_NOTES.md](RELEASE_NOTES.md) for what changed in .20.
 
 ## Camera view modes
 
 On a T9000 HomeBase S1, View Mode offers Single View and Dual View on T8425 and T8416, and Stacked and four picture-in-picture positions on T8214. See the [release notes](RELEASE_NOTES.md) for camera behavior and rollback instructions.
+
+The local View Mode observation's `current` can show a later row without a producer timestamp while the Home Assistant select retains the newest timestamped mode. `nonNumericCount` counts observations, including repeats.
 
 ## Lens zoom
 

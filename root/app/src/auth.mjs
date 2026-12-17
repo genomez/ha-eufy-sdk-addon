@@ -22,9 +22,11 @@ export function createAuth(ctx) {
     flags.lastLogin = result;
     if (result.status === LoginStatus.Ok && !flags.stopping) {
       ctx.stopEventImageRefreshes?.();
-      ctx.clearDeviceModels?.();
+      // The SDK may have already started preparing this generation before login returned.
+      if (ctx.syncDeviceModelScope) ctx.syncDeviceModelScope(!flags.ready);
+      else ctx.clearDeviceModels?.();
       await ctx.completeBoot();
-      if (flags.sessionLost) {
+      if (flags.sessionLost && !flags.stopping) {
         flags.sessionLost = false;
         eufy.setPollInterval(eufy.pollIntervalMs);
         flags.lastActivity = Date.now();

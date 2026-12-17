@@ -1,5 +1,5 @@
 name: Eufy SDK S1 experimental
-version: 0.4.1-s1.experimental.20
+version: 0.4.1-s1.experimental.21
 slug: eufy_sdk_s1
 stage: experimental
 description: Experimental S1 bridge; read migration and compatibility limits before
@@ -31,6 +31,8 @@ options:
   country: GB
   poll_ms: 600000
   rtc_state_refresh_ms: 0
+  rtc_renewal_burst_pause: true
+  rtc_outage_retry_cap: false
   s1_storage_telemetry: false
   webrtc_relay: false
   extra_playback_models: []
@@ -54,6 +56,8 @@ schema:
   country: str
   poll_ms: int(0,)
   rtc_state_refresh_ms: int(0,600000)
+  rtc_renewal_burst_pause: bool
+  rtc_outage_retry_cap: bool
   s1_storage_telemetry: bool
   webrtc_relay: bool
   extra_playback_models: [str]

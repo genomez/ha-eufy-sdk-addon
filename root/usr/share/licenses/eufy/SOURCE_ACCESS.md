@@ -1,3 +1,12 @@
+# S1 experimental.21 corresponding source
+
+The SDK and bridge archives include corresponding source, licenses and modification notices.
+
+- eufy-sdk 379b5856ed4b0cb8b43590d89f027484659828bc, archive eufy-sdk-0.2.1-s1.experimental.21-source.tar.gz, SHA-256 7effcc8f3e6c7d404a3a2d632663692f73cfe9b4513e714e52a773a2aa644ed0.
+- ha-eufy-sdk-bridge 3833d96c3d98de075ea7860adb6ab43df05f9f78, archive ha-eufy-sdk-bridge-0.3.1-s1.experimental.21-source.tar.gz, SHA-256 288a56c03d3cf35c9814bbd1ad548255fee3667b8f1a7a04282cf585da4f5a11.
+
+## Dependency source and earlier release records
+
 # S1 experimental.20 corresponding source
 
 The SDK and bridge archives include corresponding source, licenses and modification notices.

@@ -35,7 +35,14 @@ export function createBridgeService({
   signal,
 }) {
   setPilotLogTimestamps(config.cfg.logTimestamps);
-  const eufy = createClient(config, sdkOptions);
+  const stateRefreshShutdown = new AbortController();
+  const eufy = createClient(config, {
+    ...sdkOptions,
+    automaticStateRefreshPreparation: {
+      prepare: (signal) => ctx.prepareAutomaticStateRefresh(signal),
+      signal: stateRefreshShutdown.signal,
+    },
+  });
   const state = createState();
   const timing = createEventLoopEvidence();
   const ctx = { ...config, eufy, state, getEventLoopEvidence: timing.snapshot };
@@ -169,6 +176,7 @@ export function createBridgeService({
   function stop() {
     if (stopping) return stopping;
     state.flags.stopping = true;
+    stateRefreshShutdown.abort();
     ctx.stopBoundedStateWrites?.();
     ctx.webrtcRelay?.stop();
     const recordingsStopping = ctx.recordings.stop();

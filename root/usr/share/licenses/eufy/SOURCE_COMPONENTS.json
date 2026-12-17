@@ -1,29 +1,29 @@
 {
-  "version": "0.4.1-s1.experimental.20",
+  "version": "0.4.1-s1.experimental.21",
   "base": "ghcr.io/genomez/eufy-sdk-s1-amd64@sha256:3f28d98fefd9ddab0032921586f2b009e931c841e277a4ebd86a76471444f517",
   "sourceCommits": {
-    "eufy-sdk": "92806c20a468826dcd90657e36fa969b98654b19",
-    "ha-eufy-sdk-bridge": "6c2d605a0b5e9d0c4b359067f5e84ae0ac377c50",
-    "ha-eufy-sdk": "b90bc978043d6bdfee988715f37ca906eb069901"
+    "eufy-sdk": "379b5856ed4b0cb8b43590d89f027484659828bc",
+    "ha-eufy-sdk-bridge": "3833d96c3d98de075ea7860adb6ab43df05f9f78",
+    "ha-eufy-sdk": "aefce9a1bfb56bb9fd2e0711a3c4a6f1ebf3c82d"
   },
   "sdkArtifact": {
     "schemaVersion": 1,
-    "version": "0.2.1-s1.experimental.20",
-    "sdkCommit": "92806c20a468826dcd90657e36fa969b98654b19",
-    "filename": "genomez-eufy-sdk-0.2.1-s1.experimental.20.tgz",
-    "bytes": 2217830,
-    "sha256": "f8253b08a827e849cd0c32283ae6e2adb24890f1935d84be9ccbfeb7d4c38923",
-    "integrity": "sha512-C4iW49/a0ye+Oq4kUIG3wOUGRc7vCxjA5JUq+qihWcLvi7AmbfzrHBcjy9wvmM7zf1POSl/0XcHV5e9kkPWrbg==",
-    "bundleSha256": "72835a485cdd69ad5dbc68e6c5edbbcdd5fee2eb8872d94e474f90c64bb83135"
+    "version": "0.2.1-s1.experimental.21",
+    "sdkCommit": "379b5856ed4b0cb8b43590d89f027484659828bc",
+    "filename": "genomez-eufy-sdk-0.2.1-s1.experimental.21.tgz",
+    "bytes": 2230983,
+    "sha256": "d38b90a0d34ad0451c6d3aa75938e801d9c2ef221251cd8df12077189b253c8c",
+    "integrity": "sha512-XcEdrLKuCr/X1dblubafHkmoP48eOepdDyFGTIuwnHDQ03N3+F7r7B4nQ4aFRZUTPVSt16wJyE8zr4guyZrTfg==",
+    "bundleSha256": "19d241eea69aa71156285e1d20ec72471f9a1785ed54d031db2383e88f0c92a0"
   },
   "correspondingSource": {
-    "eufy-sdk-0.2.1-s1.experimental.20-source.tar.gz": {
-      "bytes": 1979698,
-      "sha256": "79b6c411808e1f818d51dd0e39700cf3195474640f0528165ffd5933fc97c204"
+    "eufy-sdk-0.2.1-s1.experimental.21-source.tar.gz": {
+      "bytes": 1991513,
+      "sha256": "7effcc8f3e6c7d404a3a2d632663692f73cfe9b4513e714e52a773a2aa644ed0"
     },
-    "ha-eufy-sdk-bridge-0.3.1-s1.experimental.20-source.tar.gz": {
-      "bytes": 629374,
-      "sha256": "29807623bf9018097c72aaf4d6579973c8fa544d09175530f433f14c57a499d3"
+    "ha-eufy-sdk-bridge-0.3.1-s1.experimental.21-source.tar.gz": {
+      "bytes": 637196,
+      "sha256": "288a56c03d3cf35c9814bbd1ad548255fee3667b8f1a7a04282cf585da4f5a11"
     }
   },
   "inheritedSources": {
